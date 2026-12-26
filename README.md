@@ -1,10 +1,35 @@
-# Tap Rush
+<h1 align="center">
+  <a href="https://mikoronjoo.github.io/tap-rush/"><img src="public/logo.svg" alt="Tap Rush" width="370"></a>
+</h1>
 
-[Play in your browser](https://mikoronjoo.github.io/tap-rush/) · [راهنمای فارسی](README.fa.md)
+<p align="center">
+  <strong>One screen. Four players. Who taps first?</strong><br>
+  29 mini-games &nbsp;·&nbsp; 4 difficulty levels &nbsp;·&nbsp; 11 languages
+</p>
 
-Tap Rush is a reaction game for **one to four players on one screen**. Watch the middle of the screen and hit your button as soon as the rule is true. In one round you might spot a sad face in a crowd. In the next, you might have to count down to zero after the numbers disappear.
+<p align="center">
+  <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play in your browser</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.4.1">Release v1.4.1</a> &nbsp;·&nbsp;
+  <a href="README.fa.md">راهنمای فارسی</a>
+</p>
 
-Version 1.4 includes 29 games, four difficulty levels, touch and keyboard controls, and light, dark and system themes. Play solo to practice or share a phone, tablet or computer with friends.
+<p align="center">
+  <img src="docs/screenshots/en-menu.png" width="31%" alt="Choosing four players on Hard">
+  <img src="docs/screenshots/en-sad.png" width="31%" alt="Spotting a sad face with four players">
+  <img src="docs/screenshots/en-dice.png" width="31%" alt="A correct tap with matching dice totals">
+</p>
+
+Watch the middle of the screen and hit your button the instant the rule is true. Spot a frown in a crowd, race to match two dice totals, or count down to zero after the numbers disappear. Practice solo or share one screen with up to three friends.
+
+## Download
+
+| System | Download | How to use it |
+| --- | :---: | --- |
+| Android 8+ | [![APK Universal](docs/badges/apk.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.apk) | Install on a phone or tablet with an up-to-date Android System WebView. |
+| Windows, macOS, Linux | [![HTML Offline](docs/badges/html.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.html) | Open the file in a browser. It works offline without a server. |
+| Web hosting | [![PWA ZIP](docs/badges/pwa.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush-PWA.zip) | Extract the ZIP to an HTTPS static host. Keep all files together. |
+
+To install the PWA on a phone or computer, [open the game](https://mikoronjoo.github.io/tap-rush/) and choose **Install** or **Add to Home Screen**. You can play offline after the first full load.
 
 ## How to play
 
@@ -26,6 +51,9 @@ Quick Game ends each round after two correct hits or seven attempts across all p
 Choose 1, 2, 3, 5, 10, 15, 20 or all of your selected games. If you request fewer games than you selected, the game samples them without replacement. Turning off shuffle puts the chosen games in menu order.
 
 With **Adaptive buttons** enabled, a lead of five points in a duel makes the leader’s button shrink and move. In a three-player game this applies only to Player 1. Missing the moving button flashes orange without a penalty.
+
+<details>
+<summary><strong>Game rules and timing by difficulty</strong></summary>
 
 ## Games and timing
 
@@ -54,9 +82,11 @@ White Screen shows the bar only while the screen is white. Other games depend on
 
 After a hit the game shows the result for 1.7 seconds, or 1.15 seconds with fast feedback. A miss restarts Countdown, Colliding Shapes, Positive and Fitting Ball. Count Shapes keeps the moving shapes and replaces the rule. Other live boards resume after feedback.
 
-## Install and play offline
+</details>
 
-Open [Tap Rush](https://mikoronjoo.github.io/tap-rush/) and let it finish loading once. Use **Install** or **Add to Home Screen** in a compatible browser. The PWA caches the game for offline use. If an older version remains open after an update, close all Tap Rush tabs and reopen it.
+## Languages and offline play
+
+If an older version remains open after an update, close all Tap Rush tabs and reopen it.
 
 The game follows the browser language on first launch and stores preferences locally. It supports English, Persian, Arabic, Russian, Spanish, Portuguese, German, Turkish, Simplified Chinese, Hindi and French.
 

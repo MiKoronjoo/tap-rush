@@ -530,7 +530,7 @@ test('continuous Count Shapes and Tracks retain geometry through several timer b
 test('About, selection bars, random game limit and quick-game length',async()=>{
  const p=await setup()
  await p.tap(action('about'))
- assert.match(await p.textContent('dialog'),/1\.4[\s\S]*MiKoronjoo/)
+ assert.match(await p.textContent('dialog'),/1\.4\.1[\s\S]*MiKoronjoo/)
  const repo=p.locator('.about a.repository')
  assert.equal(await repo.getAttribute('href'),'https://github.com/MiKoronjoo/tap-rush')
  assert.equal(await repo.getAttribute('dir'),'ltr')

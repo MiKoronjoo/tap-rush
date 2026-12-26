@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="26" viewBox="0 0 144 26" role="img" aria-label="APK Universal">
+  <title>APK Universal</title>
+  <rect width="144" height="26" rx="5" fill="#343a46"/>
+  <path d="M66 0h73q5 0 5 5v16q0 5-5 5H66z" fill="#14834e"/>
+  <g transform="translate(6 4) scale(.75)"><path fill="white" d="M5 10a8 8 0 0 1 16 0zM5 11h16v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 5 7 2m10 3 2-3M3 12v5m20-5v5M9 18v4m8-4v4" stroke="white" stroke-width="2" stroke-linecap="round"/><circle fill="#343a46" cx="9.5" cy="7" r="1"/><circle fill="#343a46" cx="16.5" cy="7" r="1"/></g>
+  <g font-family="DejaVu Sans,Arial,sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">
+    <text x="45" y="17.5">APK</text>
+    <text x="105" y="17.5">Universal</text>
+  </g>
+</svg>
