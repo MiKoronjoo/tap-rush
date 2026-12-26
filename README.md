@@ -1,111 +1,99 @@
-# ضربهٔ برق‌آسا | Tap Rush
+# Tap Rush
 
-بازی واکنشی برای یک تا چهار نفر روی یک صفحه، با رابط فارسی، انگلیسی، عربی، روسی، اسپانیایی، پرتغالی، آلمانی، ترکی، چینی ساده‌شده، هندی و فرانسوی. نسخهٔ ۱٫۴ شامل ۲۹ بازی است. با انتخاب فارسی، عنوان و نشان «ضربهٔ برق‌آسا» نمایش داده می‌شوند. تصاویر جدول‌ها، مسیرهای ماز، صورت‌ها و پرچم‌ها از پوشهٔ `drawable` داخل خروجی‌ها بسته‌بندی می‌شوند.
+[Play in your browser](https://mikoronjoo.github.io/tap-rush/) · [راهنمای فارسی](README.fa.md)
 
-## اجرای بازی
+Tap Rush is a reaction game for **one to four players on one screen**. Watch the middle of the screen and hit your button as soon as the rule is true. In one round you might spot a sad face in a crowd. In the next, you might have to count down to zero after the numbers disappear.
 
-- برای اجرای فوری، فایل `release/TapRush.html` را در مرورگر باز کنید. این فایل بدون اینترنت و بدون سرور کار می‌کند.
-- برای نصب وب، محتوای `release/TapRush-PWA.zip` را در یک پوشه روی میزبان استاتیک HTTPS قرار دهید. فایل `index.html` باید کنار `sw.js` و بقیهٔ فایل‌ها باشد. بعد از اولین بارگذاری کامل، بازی آفلاین هم کار می‌کند. در مرورگرهای سازگار از گزینهٔ نصب یا افزودن به صفحهٔ اصلی استفاده کنید.
-- فایل `release/TapRush.apk` برای نصب مستقیم آزمایشی ساخته شده است. برنامه به Android 8 یا جدیدتر و Android System WebView به‌روز نیاز دارد. همهٔ محتوا داخل APK قرار دارد و مجوز اینترنت درخواست نمی‌شود.
+Version 1.4 includes 29 games, four difficulty levels, touch and keyboard controls, and light, dark and system themes. Play solo to practice or share a phone, tablet or computer with friends.
 
-## بازی و کلیدها
+## How to play
 
-تم اولیه تیره است و منوی سورمه‌ای و زمین بازی خاکستری دارد. از دکمهٔ کنار صدا می‌توانید «تیره»، «روشن» یا «پیش‌فرض سیستم» را انتخاب کنید. انتخاب شما ذخیره می‌شود. در حالت سوم، تغییر تم دستگاه در طول مسابقه هم اعمال می‌شود.
+1. Pick the number of players and the difficulty. Each player gets a colored button and a keyboard shortcut.
+2. Choose **Quick Game** for 10 different games in random order, or **Custom Game** to select games, points and other options.
+3. Read the rule in the middle. Tap, click or press your key when the condition is true. The first correct hit earns one point. A wrong hit costs one point. The highest score wins.
 
-در بازی سریع ۱۰ بازی متفاوت تصادفی انتخاب می‌شوند. هر دور با دو ضربهٔ درست یا هفت تلاش مجموع بازیکنان تمام می‌شود. در بازی سفارشی نوار امتیاز هر دور شامل ۱، ۲، ۳، ۴، ۵، ۱۰، ۲۰ و ۱۰۰ و نوار تعداد بازی‌ها شامل ۱، ۲، ۳، ۵، ۱۰، ۱۵، ۲۰ و همه است. اگر فهرست کوتاه‌تر باشد، تمام بازی‌های انتخابی اجرا می‌شوند. با خاموش کردن ترتیب تصادفی، نمونه‌گیری همچنان تصادفی است و بازی‌های انتخاب‌شده به ترتیب منو اجرا می‌شوند.
-
-حداکثر تعداد ضربه‌های پذیرفته‌شده در هر دور برابر امتیاز هدف به‌علاوهٔ پنج است. پایان زمان بدون ضربه جزو تلاش‌ها محسوب نمی‌شود. با فعال کردن «حساب کردن خطاها برای پایان دور»، هر ضربه حتی در صورت خطا یک گام به پایان دور نزدیک می‌کند. پیش‌فرض زبان بر اساس زبان مرورگر است. تنظیمات روی همان دستگاه ذخیره می‌شوند.
-
-| تعداد | بازیکن ۱ | بازیکن ۲ | بازیکن ۳ | بازیکن ۴ |
+| Players | Player 1 | Player 2 | Player 3 | Player 4 |
 | --- | --- | --- | --- | --- |
-| ۱ | Space | | | |
-| ۲ | L | A | | |
-| ۳ | Space | L | A | |
-| ۴ | L | P | Q | A |
+| 1 | Space | | | |
+| 2 | L | A | | |
+| 3 | Space | L | A | |
+| 4 | L | P | Q | A |
 
-می‌توانید هم‌زمان روی دکمه‌های رنگی لمس کنید یا از کلیدهای فیزیکی بالا در هر چیدمان زبان استفاده کنید. کلید Escape بازی را متوقف می‌کند. پس از نمایش نام بازی، اولین ضربه تکلیف چالش را مشخص می‌کند. ضربهٔ درست یک امتیاز اضافه می‌کند و ضربهٔ غلط یک امتیاز کم می‌کند. اگر کسی نزند، چالش تکرار می‌شود.
+Use the physical key positions even if your keyboard layout is different. Press **Esc** or tap the pause button to pause, skip a game if allowed, or return to the menu.
 
-هر بازیکن پیام مخصوص خودش را روی جایگاهش می‌بیند. ضربهٔ درست برای زنندهٔ ضربه یک تشویق و برای دیگران یک شوخی دارد. با ضربهٔ اشتباه فقط زنندهٔ ضربه پیام خطا می‌گیرد. امتیاز سایر بازیکنان در هر دو حالت ثابت می‌ماند.
+Quick Game ends each round after two correct hits or seven attempts across all players. In Custom Game you can choose 1, 2, 3, 4, 5, 10, 20 or 100 points per round. Each round allows up to five extra attempts. An unanswered prompt does not use an attempt. You can also count mistakes toward round progress.
 
-در بازی دونفره، از اختلاف پنج امتیاز، دکمهٔ بازیکن جلوتر کوچک و متحرک می‌شود. در بازی سه‌نفره فقط بازیکن اول در صورت پنج امتیاز برتری نسبت به نزدیک‌ترین رقیب این ویژگی را دارد. سرعت دکمه در مسیر تغییر می‌کند و گاهی پیش از رسیدن به لبه ناگهان برمی‌گردد. زدن کنار آن فقط بازخورد نارنجی دارد. کلیدهای کیبورد به موقعیت دکمه وابسته نیستند.
+Choose 1, 2, 3, 5, 10, 15, 20 or all of your selected games. If you request fewer games than you selected, the game samples them without replacement. Turning off shuffle puts the chosen games in menu order.
 
-## قواعد و زمان‌بندی نسخهٔ ۱٫۴
+With **Adaptive buttons** enabled, a lead of five points in a duel makes the leader’s button shrink and move. In a three-player game this applies only to Player 1. Missing the moving button flashes orange without a penalty.
 
-بعد از هر ضربه، تصویر بازی و نوار زمان ثابت می‌مانند تا بازیکنان بتوانند درستی پاسخ را بررسی کنند. مکث عادی ۱٫۷ ثانیه و مکث با «بازخورد سریع» ۱٫۱۵ ثانیه است. این زمان‌ها در `src/play.js` با `feedbackMs` تنظیم می‌شوند. در شمارش معکوس، اختلاف زمان با صفر در وسط صفحه جای عدد یا علامت سؤال را می‌گیرد. در شمارش معکوس، برخورد شکل‌ها، مثبت و عبور توپ، پس از خطا و پایان نمایش نتیجه، چالش از ابتدا شروع می‌شود. امتیاز منفی و تعداد تلاش‌ها محفوظ می‌ماند.
+## Games and timing
 
-در «دایره را پیدا کن»، سرعت مربع‌ها در هر چهار سطح نصف سرعت قبلی سطح آسان است. احتمال تجمعی پدیدار شدن دایره تا پایان ثانیهٔ پنجم ۱۵ درصد است و سپس به‌صورت خطی تا ثانیهٔ پانزدهم به ۱۰۰ درصد می‌رسد. دایره پشت مربع‌ها حرکت می‌کند.
+The bar on the left shrinks from both ends. When it runs out, the prompt changes. The table shows seconds per prompt or move.
 
-اگر دور تمام نشده باشد، پس از خطا در بازی‌های زیر همان وضعیت با زمان باقی‌مانده ادامه پیدا می‌کند.
+| Game | Easy | Medium | Hard | Insane |
+| --- | ---: | ---: | ---: | ---: |
+| White Screen, 3 Items, 5 Different | 2 | 1 | 0.5 | 0.3 |
+| Color Names | 2 | 1 | 0.5 | 0.4 |
+| World’s Capitals, Population, Area | 2 | 2 | 1.5 | 1.5 |
+| World’s Flags, Illusion (Arrow, T, Tracks) | 3 | 1.5 | 1 | 0.8 |
+| ABC | 6 | 4 | 2 | 1 |
+| Equations, Count Shapes | 4 | 4 | 4 | 4 |
+| Tic-Tac-Toe, Silhouettes (Animals, Flying, Manmade) | 1 | 0.8 | 0.5 | 0.3 |
+| Dice | 4 | 2 | 1.5 | 1 |
+| Mouse Cheese | 5.6 | 4.6 | 3.65 | 2.8 |
 
-- صفحهٔ سفید، دایره را پیدا کن، صورت غمگین، جفت‌ها و ماشین‌ها
-- سه شکل یکسان، پنج شکل متفاوت، تاس‌ها، دوز، چهار در ردیف و هر سه بازی سایه‌ها
+White Screen shows the bar only while the screen is white. Other games depend on motion, timing or the changing board.
 
-در شمارش شکل‌ها، بعد از خطا شرط تغییر می‌کند و نوار چهارثانیه‌ای از ابتدا شروع می‌شود. شکل‌ها موقعیت و سرعتشان را حفظ می‌کنند. تنها تفاوت سطح‌ها تعداد شکل‌هاست. در بازی‌های سؤال‌محور بعد از خطا، سؤال بعدی از همان دنباله می‌آید. در برخورد شکل‌ها سرعت هر جسم مستقل انتخاب می‌شود و با افزایش سختی ستون پهن‌تر می‌شود.
+- **Countdown** hides the numbers partway through. Tap at zero or up to 10 seconds later. Even a slightly early tap loses a point. The signed difference replaces the countdown after a hit.
+- **Find Circle** hides a slow red circle behind moving squares. **Sad Smiley** asks you to spot a frown among rotating faces. A correct hit reveals the target.
+- **Colliding Shapes** counts contact between the actual polygon edges. The center column disappears after a tap. In **Fitting Ball**, decide whether the ball will clear both edges of the gap.
+- **Pairs** needs a matching picture in both rows, even if the pictures are not aligned. In **Cars · Find it**, look for the vehicle shown on the right.
+- **4 Wins** and **Tic-Tac-Toe** accept horizontal, vertical and diagonal lines. If nobody taps, the board keeps filling. A correct hit highlights the winning line.
+- **Positive** starts with blue minus signs. Tap when yellow plus signs outnumber them. The plus signs slide into order and a gap marks the halfway point.
 
-نوار باریک سمت چپ از هر دو سر جمع می‌شود. در صفحهٔ سفید فقط هنگام سفید بودن ظاهر می‌شود. در بازی‌های دایره، صورت غمگین، شمارش معکوس، برخورد شکل‌ها، جفت‌ها، چهار در ردیف، مثبت، ماشین‌ها و عبور توپ نوار نشان داده نمی‌شود. مکث، زمان حرکت و فرصت ضربه را ثابت نگه می‌دارد. جدول زیر مدت هر نوار را بر حسب ثانیه نشان می‌دهد.
+After a hit the game shows the result for 1.7 seconds, or 1.15 seconds with fast feedback. A miss restarts Countdown, Colliding Shapes, Positive and Fitting Ball. Count Shapes keeps the moving shapes and replaces the rule. Other live boards resume after feedback.
 
-| بازی | آسان | میانه‌رو | سخت | وحشیانه |
-| --- | --- | --- | --- | --- |
-| صفحهٔ سفید، سه شکل یکسان، پنج شکل متفاوت | ۲ | ۱ | ۰٫۵ | ۰٫۳ |
-| اسم رنگ‌ها | ۲ | ۱ | ۰٫۵ | ۰٫۴ |
-| پایتخت، جمعیت، مساحت | ۲ | ۲ | ۱٫۵ | ۱٫۵ |
-| پرچم، خطاهای دید | ۳ | ۱٫۵ | ۱ | ۰٫۸ |
-| الفبای انگلیسی | ۶ | ۴ | ۲ | ۱ |
-| معادله‌ها، شمارش شکل‌ها | ۴ | ۴ | ۴ | ۴ |
-| دوز، سایه‌ها | ۱ | ۰٫۸ | ۰٫۵ | ۰٫۳ |
-| تاس‌ها | ۴ | ۲ | ۱٫۵ | ۱ |
+## Install and play offline
 
-در دو جدول شش‌خانه‌ای، شکل‌ها از چپ به راست در ردیف بالا و سپس از راست به چپ در ردیف پایین ظاهر می‌شوند. پس از پر شدن جدول، شکل‌ها به همان ترتیب جایگزین می‌شوند. در «سه شکل یکسان» حداقل سه نمونهٔ یکسان در هر جای صفحه کافی است. احتمال وجود سه تصویر یکسان میان شش تصویر اول ۴ درصد است. در «پنج شکل متفاوت» تعداد شکل‌های متمایز باید پنج باشد.
+Open [Tap Rush](https://mikoronjoo.github.io/tap-rush/) and let it finish loading once. Use **Install** or **Add to Home Screen** in a compatible browser. The PWA caches the game for offline use. If an older version remains open after an update, close all Tap Rush tabs and reopen it.
 
-در شمارش معکوس، هر ضربهٔ قبل از صفر یک امتیاز منفی دارد. از لحظهٔ صفر تا خودِ ثانیهٔ دهم، اولین ضربه یک امتیاز مثبت دارد. اگر کسی در این مدت ضربه نزند، شمارش تازه‌ای بدون تغییر امتیاز شروع می‌شود. اختلاف زمان ضربه نسبت به صفر با علامت مثبت یا منفی و تا دو رقم اعشار نمایش داده می‌شود. امتیاز بر اساس زمان واقعی ضربه و پیش از گرد کردن عدد تعیین می‌شود.
+The game follows the browser language on first launch and stores preferences locally. It supports English, Persian, Arabic, Russian, Spanish, Portuguese, German, Turkish, Simplified Chinese, Hindi and French.
 
-| سختی | عدد شروع | زمان ظاهر شدن علامت سؤال |
-| --- | --- | --- |
-| آسان | ۵ تا ۸ | هنگام رسیدن به عدد ۲ |
-| میانه‌رو | ۶ تا ۹ | پس از ۳ تا ۴ ثانیه |
-| سخت | ۹ تا ۱۲ | پس از ۳ تا ۴ ثانیه |
-| وحشیانه | ۱۱ تا ۱۵ | پس از ۲ تا ۳ ثانیه |
+## Development
 
-بازی‌های پرچم و پایتخت از مجموعه‌ای شامل ۵۷ کشور استفاده می‌کنند. با افزایش سختی تعداد کشورها از ۱۶ به ۳۰، ۴۴ و ۵۷ می‌رسد. احتمال پایهٔ نمایش جواب درست ۳۶ درصد است و پس از چهار مورد نادرست، حتماً یک مورد درست نمایش داده می‌شود.
-
-در «موش و پنیر» تقاطع خط‌ها مسیر را عوض نمی‌کند. در «برخورد شکل‌ها» تماس لبه‌های دو چندضلعی هم امتیاز دارد. در لحظهٔ ضربه ستون کنار می‌رود. در «دایره را پیدا کن» و «صورت غمگین»، پس از ضربهٔ درست هدف تا پایان مکث مشخص می‌ماند.
-
-## بازی‌های نسخهٔ ۱٫۴
-
-- در سه خطای دید «پیکان»، «تی» و «ریل»، وقتی طول دو خط برابر است بزنید. با هر ضربه، دو خط طی یک ثانیه بدون تغییر طول کنار هم قرار می‌گیرند. در بازی ریل، نردبان در طول چالش به‌آرامی می‌چرخد و فقط میله‌ها عوض می‌شوند.
-- در «جفت‌ها» اگر یک تصویر هم‌زمان در هر دو ردیف دیده می‌شود بزنید. لازم نیست دو تصویر دقیقاً زیر هم باشند. برای شکل‌های در حال ورود و خروج، مرکز تصویر باید در محدودهٔ بازی باشد.
-- در «جمعیت» و «مساحت»، علامت بین دو کشور را مثل یک عبارت ریاضی بخوانید. دهانهٔ باز علامت باید به طرف کشور با مقدار بیشتر باشد. در تمام زبان‌ها عددها بعد از ضربه زیر نام همان کشور نمایش داده می‌شوند. داده‌های آفلاین ۵۷ کشور در `src/stats.js` از [جمعیت سال ۲۰۲۳ بانک جهانی](https://data.worldbank.org/indicator/SP.POP.TOTL) بر حسب نفر و جدول‌های مساحت [کتابچهٔ آمار جهانی ۲۰۲۳ سازمان ملل](https://unstats.un.org/unsd/publications/pocketbook/files/world-stats-pocketbook-2023.pdf) بر حسب کیلومتر مربع گرفته شده‌اند.
-- در «چهار در ردیف»، مهره‌ها از زرد شروع می‌شوند و به نوبت در هفت ستون و پنج ردیف می‌افتند. پس از فرود مهره، چهار مهرهٔ هم‌رنگ در یک خط امتیاز دارد. جهت افتادن مهره‌ها در آغاز هر صفحه تصادفی است و اگر کسی ضربه نزند حتی با وجود خط برنده، صفحه تا پر شدن ادامه می‌یابد. در دوز سه نشانهٔ یکسان کافی است. حتی اگر یک خط برنده تشکیل شود و کسی نزند، صفحه تا خانهٔ نهم پر می‌شود و سپس صفحهٔ تازه با یک مهره شروع می‌شود. در هر دو بازی خطوط افقی، عمودی و هر دو قطر پذیرفته می‌شوند و خط برنده بعد از پاسخ درست چشمک می‌زند.
-- «الفبای انگلیسی» را از چپ، ردیف به ردیف بخوانید. بزرگی و کوچکی حروف تأثیری ندارد. جای خطا نشان داده نمی‌شود.
-- در «مثبت»، تعداد مثبت‌ها باید از تعداد منفی‌ها بیشتر باشد. تعداد کل در چهار سطح به‌ترتیب ۳۵، ۱۱۷، ۴۲۵ و ۱۶۱۷ است. علامت‌ها هر ۹۵ میلی‌ثانیه تغییر می‌کنند و پس از رشد اولیه در نزدیکی نصف نوسان دارند. در شروع، مثبت‌ها طی حدود ۲ تا ۴٫۶ ثانیه از نصف می‌گذرند. با ضربه، مثبت‌ها خانه‌به‌خانه به سمت چپ می‌روند و از ابتدای هر ردیف به انتهای ردیف بالاتر منتقل می‌شوند. در خانه‌ای که خالی می‌شود، منفی آبی باقی می‌ماند. هنگام مرتب شدن، فاصله‌ای بین دو نیمه باز می‌شود و حرکت مثبت‌ها در انتها کمی کندتر می‌شود. تعدادها به‌صورت عددی نمایش داده نمی‌شوند.
-- در «سایه‌ها» یک مورد از دستهٔ موردنظر کافی است. مثلاً پرنده هم جانور است و هم پرواز می‌کند. با تمام شدن نوار زمان فقط دو یا سه خانه عوض می‌شوند.
-- در «تاس‌ها» بازی با دو تاس سبز آغاز می‌شود. جمع نقطه‌های آبی و سبز باید برابر و بیشتر از صفر باشد. رنگ دو تاس پیاپی می‌تواند یکسان باشد. ترتیب جایگزینی مانند «سه شکل یکسان» است.
-- در «ماشین‌ها» سختی روی تعداد خودروها اثر دارد. خودروی نمونهٔ سمت راست را در جاده پیدا کنید. وقتی مرکز آن وارد جاده شد تا خروج مرکز آن فرصت دارید. بعد از ضربهٔ درست ماشین سبز می‌شود و به وسط جاده می‌آید.
-- در «عبور توپ» پیش از رسیدن توپ به دیوار هم می‌توانید بزنید. باید توپ بدون تماس با هیچ‌یک از دو لبه از شکاف بگذرد. توپ در صورت برخورد هم از صفحه خارج می‌شود و دیوار هنگام تماس قرمز می‌شود.
-
-## توسعه
-
-از Node.js 22 و npm استفاده کنید.
+Use Node.js 22 and npm. From the repository root, run
 
 ```sh
 npm ci
 npm start
 ```
 
-آدرس محلی پیش‌فرض [http://127.0.0.1:4173](http://127.0.0.1:4173) است. بعد از تغییر کد، با `npm run build` پوشهٔ `dist` و فایل HTML مستقل را بازسازی کنید. اگر نسخهٔ قبلی در حافظهٔ آفلاین مرورگر باقی مانده بود، پس از بارگذاری نسخهٔ جدید همهٔ زبانه‌های بازی را ببندید و دوباره باز کنید.
+Open [localhost on port 4173](http://127.0.0.1:4173/). Run `npm run build` after editing the source. Run `npm test` to rebuild and test the game logic, browser controls and offline behavior. The browser tests use Google Chrome or Chromium installed with `npx playwright install chromium`.
 
-با `npm test` آزمون‌های منطق، رابط و اجرای آفلاین را اجرا کنید. برای آزمون‌ها به Chrome یا Chromium نصب‌شده با `npx playwright install chromium` نیاز دارید.
+| Command | Output |
+| --- | --- |
+| `npm run build` | Static PWA in `dist/` and a standalone offline file at `release/TapRush.html` |
+| `npm run apk` | The web build, `release/TapRush.apk` and `release/TapRush-PWA.zip` |
 
-در ویندوز، `npm run apk` خروجی‌های APK و ZIP را می‌سازد. نیازمندی‌ها شامل PowerShell 7.3 یا بالاتر، JDK 21، Android SDK Platform 35 و Build Tools 35.0.0 هستند. روی این سیستم ابزارها داخل `.tools` قرار دارند. در یک سیستم تازه، اسکریپت مسیر SDK را از `ANDROID_HOME` یا پوشهٔ معمول SDK ویندوز می‌خواند.
+### GitHub Pages
 
-شناسهٔ بسته `game.taprush.local` است. اسکریپت یک کلید آزمایشی در `~/.android/taprush-debug.keystore` می‌سازد. آن را برای نصب به‌روزرسانی‌های آزمایشی نگه دارید. برای انتشار عمومی از کلید انتشار خصوصی خودتان استفاده کنید و شمارهٔ نسخه را در `android/AndroidManifest.xml` افزایش دهید.
+[Publish Tap Rush](.github/workflows/pages.yml) runs on pushes to `master` and can also be started from [Actions](https://github.com/MiKoronjoo/tap-rush/actions/workflows/pages.yml). It installs the locked dependencies, builds the web app and publishes only `dist/` to [mikoronjoo.github.io/tap-rush](https://mikoronjoo.github.io/tap-rush/). The repository uses **GitHub Actions** as its Pages source. Generated builds stay out of Git.
 
-## افزودن بازی یا زبان
+### Android
 
-- در `src/modes.js` برای هر بازی یک شناسهٔ پایدار و یک تابع مولد به `modes` اضافه کنید. هر بار که نوبت جدید شروع می‌شود، تابع با تنظیمات `{difficulty, count, lang, t, num}` فراخوانی می‌شود. درجهٔ سختی از صفر تا سه است.
-- هر مرحله با `yield {html, duration, valid, bar, mirror}` به موتور تحویل داده می‌شود. مدت برحسب میلی‌ثانیه است. برای حرکت، تابع `tick(elapsed, stage, ctx)` وضعیت صفحه را در زمان مشخص رسم می‌کند و درست بودن شرط را برمی‌گرداند. تابع اختیاری `reveal` برای نمایش پاسخ پس از ضربه است.
-- در `src/i18n.js` و `src/locales.js`، در بخش `games` هر زبان، با همان شناسه آرایهٔ نام و راهنمای کوتاه را اضافه کنید. حالت تازه به‌طور خودکار وارد منوی سفارشی و بازی سریع می‌شود.
-- برای افزودن زبان، رشته‌ها، جهت نوشتار و نام کشورها و پایتخت‌ها را به `src/locales.js` و پرچم را به `src/flags.js` اضافه کنید. فهرست انتخاب زبان از همین شیء ساخته می‌شود.
-- `src/engine.js` امتیاز، پیشرفت، چیدمان و اندازهٔ دکمه‌ها را تعیین می‌کند. `src/play.js` زمان‌بندی و تعامل مسابقه را کنترل می‌کند. فایل‌های `dist` خروجی تولیدشده هستند.
+The Windows packaging script uses PowerShell 7.3 or later, JDK 21, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` if the SDK is outside the default Windows SDK directory. The APK runs on Android 8 or later with a current Android System WebView. It bundles the game locally and requests no internet permission.
 
-فونت‌های Outfit و Vazirmatn به‌صورت محلی همراه با مجوزهایشان در خروجی وب و اندروید قرار دارند.
+The package ID is `game.taprush.local`. The script creates a local debug key at `~/.android/taprush-debug.keystore`. Keep it for updates to your test installation. For a public release, use a private release key and increment the version code in `android/AndroidManifest.xml`.
+
+### Add a game or language
+
+- Register a generator in `src/modes.js`. It receives `{difficulty, count, lang, t, num}`. Difficulty runs from 0 to 3. Yield frames with `{html, duration, valid, bar, mirror}`, with duration in milliseconds. Use `tick(elapsed, stage, ctx)` for moving scenes and `reveal` for feedback.
+- Add the game name and rule under the same ID in `src/i18n.js` and `src/locales.js`. For a new language, include the writing direction, country and capital names, and an SVG flag in `src/flags.js`.
+- See `src/engine.js` for scoring and seating, `src/play.js` for input and match flow, and `src/timing.js` for prompt durations.
+
+## Credits
+
+Developed by **MiKoronjoo**. Tap Rush was directly inspired by **4 Player Reactor** by **Cool cherry trees**. Thank you for the idea of bringing friends together around a single screen.
+
+The geography games use data for 57 countries from the [World Bank population series](https://data.worldbank.org/indicator/SP.POP.TOTL) and the [2023 UN World Statistics Pocketbook](https://unstats.un.org/unsd/publications/pocketbook/files/world-stats-pocketbook-2023.pdf). The build bundles the Outfit and Vazirmatn fonts with their licenses.

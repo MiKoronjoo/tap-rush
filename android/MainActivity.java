@@ -1,6 +1,8 @@
 package game.taprush.local;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -20,9 +22,18 @@ import java.io.IOException;
 public final class MainActivity extends Activity {
     private WebView game;
     private static final String ORIGIN = "https://taprush.invalid/";
+    private static final String REPOSITORY = "https://github.com/MiKoronjoo/tap-rush";
 
     private final class LocalClient extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            if (request.isForMainFrame() && request.hasGesture()
+                    && REPOSITORY.equals(request.getUrl().toString())) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
+                } catch (ActivityNotFoundException ignored) {
+                    // The address stays visible in About on devices without a browser.
+                }
+            }
             return true;
         }
 

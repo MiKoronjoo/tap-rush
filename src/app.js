@@ -103,6 +103,7 @@ function about(){
   <img src="${t.logo}" alt="${t.title}">
   <div class="between"><span>${t.version}</span><bdi dir="ltr">1.4</bdi></div>
   <div class="between"><span>${t.developer}</span><bdi>${t.author}</bdi></div>
+  <a class="repository" dir="ltr" href="https://github.com/MiKoronjoo/tap-rush" target="_blank" rel="noopener noreferrer">github.com/MiKoronjoo/tap-rush <span aria-hidden="true">↗</span></a>
   <p>${t.story}</p><p>${t.thanks}</p>
  </div>`)
 }
