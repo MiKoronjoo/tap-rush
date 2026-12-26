@@ -1,0 +1,53 @@
+# Dependencies, local build tools and generated packages
+node_modules/
+.tools/
+.build/
+dist/
+release/
+*.apk
+*.aab
+*.idsig
+*.log
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+local.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Unused source artwork and legacy ad resources
+/drawable/tapjoy_*
+/drawable/btn_get_it_free.png
+/drawable/computerbildbutton.png
+/drawable/fb_like.png
+/drawable/paypal_logo.png
+/drawable/flake.png
+/drawable/help.png
+/drawable/icon.png
+/drawable/icon4.png
+/drawable/negative.png
+/drawable/positive.png
+/drawable/g0[1-7].png
+/drawable/x0[1-6].png
+/drawable/afflag.png
+/drawable/luflag.png
+/drawable/mnflag.png
+/drawable/rqflag.png
+/drawable/smflag.png
+/drawable/snflag.png
+/drawable/szflag.png
+/drawable/twflag.png
+/drawable/vtflag.png

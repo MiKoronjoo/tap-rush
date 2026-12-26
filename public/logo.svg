@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 174">
+<title>Tap Rush</title>
+<defs>
+ <path id="letters" fill-rule="evenodd" d="M12 12H88V38H64V111H34V38H12Z
+ M67 111L95 12H134L157 111H126L123 94H99L95 111ZM104 72H120L113 36Z
+ M166 111V12H213Q246 12 246 47Q246 83 213 83H196V111ZM196 36V60H205Q217 60 217 48Q217 36 206 36Z
+ M320 111V12H367Q402 12 402 45Q402 65 385 74L407 111H373L356 79H350V111ZM350 36V57H360Q372 57 372 46Q372 36 360 36Z
+ M412 12H442V74Q442 87 453 87Q464 87 464 74V12H494V76Q494 114 453 114Q412 114 412 76Z
+ M504 101L514 79Q529 89 545 89Q556 89 556 83C556 71 505 78 505 42Q505 9 547 9Q567 9 583 18L574 40Q561 33 547 33Q535 33 535 39C535 50 586 44 586 80Q586 114 545 114Q519 114 504 101Z
+ M595 12H625V47H646V12H676V111H646V73H625V111H595Z"/>
+ <path id="zap" d="M273 -10L328 -10L290 41L323 41L241 138L262 73H230Z"/>
+ <linearGradient id="colors"><stop stop-color="#ff574a"/><stop offset=".43" stop-color="#ff574a"/><stop offset=".43" stop-color="#407bff"/></linearGradient>
+ <g id="mark" stroke-linejoin="round" stroke="#151629" stroke-width="14" paint-order="stroke">
+  <use xlink:href="#letters" fill="url(#colors)"/>
+  <use xlink:href="#zap" fill="#ffda32"/>
+ </g>
+</defs>
+<g transform="translate(33,31) scale(.884 .94) skewX(-10)">
+ <use xlink:href="#mark" transform="translate(1 10)"/>
+ <use xlink:href="#mark" transform="translate(0 5)"/>
+ <use xlink:href="#mark"/>
+ <g stroke="white" opacity=".8" fill="none" stroke-width="5" stroke-linecap="round">
+ <path d="M21 21H60M101 31L104 21H119M175 46V21H193M330 45V21H351M421 22V42M519 33Q525 19 547 19M604 22V42M655 22V33M272 13L280 0H305"/>
+ </g>
+</g></svg>
