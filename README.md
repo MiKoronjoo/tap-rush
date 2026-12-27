@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play in your browser</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.4.1">Release v1.4.1</a> &nbsp;·&nbsp;
+  <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.5.0">Release v1.5.0</a> &nbsp;·&nbsp;
   <a href="README.fa.md">راهنمای فارسی</a>
 </p>
 
@@ -25,9 +25,9 @@ Watch the middle of the screen and hit your button the instant the rule is true.
 
 | System | Download | How to use it |
 | --- | :---: | --- |
-| Android 8+ | [![APK Universal](docs/badges/apk.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.apk) | Install on a phone or tablet with an up-to-date Android System WebView. |
-| Windows, macOS, Linux | [![HTML Offline](docs/badges/html.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.html) | Open the file in a browser. It works offline without a server. |
-| Web hosting | [![PWA ZIP](docs/badges/pwa.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush-PWA.zip) | Extract the ZIP to an HTTPS static host. Keep all files together. |
+| Android 8+ | [![APK Universal](docs/badges/apk.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0.apk) | Install on a phone or tablet with an up-to-date Android System WebView. |
+| Windows, macOS, Linux | [![HTML Offline](docs/badges/html.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0.html) | Open the file in a browser. It works offline without a server. |
+| Web hosting | [![PWA ZIP](docs/badges/pwa.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0-PWA.zip) | Extract the ZIP to an HTTPS static host. Keep all files together. |
 
 To install the PWA on a phone or computer, [open the game](https://mikoronjoo.github.io/tap-rush/) and choose **Install** or **Add to Home Screen**. You can play offline after the first full load.
 

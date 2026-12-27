@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://mikoronjoo.github.io/tap-rush/"><strong>بازی در مرورگر</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.4.1">دانلود ۱٫۴٫۱</a> &nbsp;·&nbsp;
+  <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.5.0">دانلود ۱٫۵٫۰</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
@@ -27,9 +27,9 @@
 
 | سیستم | دانلود | روش استفاده |
 | --- | :---: | --- |
-| اندروید ۸ به بالا | [![APK Universal](docs/badges/apk.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.apk) | روی گوشی یا تبلت نصب کنید. بازی آفلاین اجرا می‌شود. |
-| رایانه | [![HTML Offline](docs/badges/html.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush.html) | فایل را در مرورگر باز کنید. به اینترنت یا سرور نیاز ندارید. |
-| میزبانی وب | [![PWA ZIP](docs/badges/pwa.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.4.1/TapRush-PWA.zip) | محتوای فایل فشرده را روی یک میزبان HTTPS قرار دهید. |
+| اندروید ۸ به بالا | [![APK Universal](docs/badges/apk.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0.apk) | روی گوشی یا تبلت نصب کنید. بازی آفلاین اجرا می‌شود. |
+| رایانه | [![HTML Offline](docs/badges/html.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0.html) | فایل را در مرورگر باز کنید. به اینترنت یا سرور نیاز ندارید. |
+| میزبانی وب | [![PWA ZIP](docs/badges/pwa.svg)](https://github.com/MiKoronjoo/tap-rush/releases/download/v1.5.0/TapRush-v1.5.0-PWA.zip) | محتوای فایل فشرده را روی یک میزبان HTTPS قرار دهید. |
 
 برای نصب روی موبایل یا رایانه، [بازی را در مرورگر باز کنید](https://mikoronjoo.github.io/tap-rush/) و گزینهٔ «نصب» یا «افزودن به صفحهٔ اصلی» را بزنید. پس از اولین بارگذاری کامل، بازی آفلاین هم کار می‌کند.
 
