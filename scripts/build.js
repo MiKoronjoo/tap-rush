@@ -5,7 +5,7 @@ import {buildSync} from 'esbuild'
 import {flagGroups} from '../src/flag-game.js'
 
 fs.mkdirSync('dist',{recursive:true})
-fs.copyFileSync('LICENSE','dist/license.txt')
+fs.writeFileSync('dist/license.txt',fs.readFileSync('LICENSE','utf8')+'\n'+fs.readFileSync('NOTICE','utf8'))
 for(const dir of ['public','src']){
  for(const file of fs.readdirSync(dir)) fs.copyFileSync(dir+'/'+file,'dist/'+file)
 }
