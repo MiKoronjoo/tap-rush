@@ -138,7 +138,7 @@ Open [localhost on port 4173](http://127.0.0.1:4173/). Run `npm run build` after
 
 The Windows packaging script uses PowerShell 7.3 or later, JDK 21, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` if the SDK is outside the default Windows SDK directory. The APK runs on Android 8 or later with a current Android System WebView. It bundles the game locally and requests no internet permission.
 
-The package ID is `game.taprush.local`. The script creates a local debug key at `~/.android/taprush-debug.keystore`. Keep it for updates to your test installation. For a public release, use a private release key and increment the version code in `android/AndroidManifest.xml`.
+The package ID is `com.mikoronjoo.taprush`. The script creates a local debug key at `~/.android/taprush-debug.keystore`. Keep it for updates to your test installation. For a public release, use a private release key and increment the version code in `android/AndroidManifest.xml`.
 
 ### Add a game or language
 

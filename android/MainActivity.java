@@ -1,4 +1,4 @@
-package game.taprush.local;
+package com.mikoronjoo.taprush;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
