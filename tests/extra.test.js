@@ -62,7 +62,7 @@ test('only two or three silhouettes change and every mask is bundled',()=>{
   let last
   for(let i=0;i<150;i++){
    const {html,valid}=frames.next().value
-   const ids=[...html.matchAll(/drawable\/(\w+)\.png/g)].map(m=>m[1])
+   const ids=[...html.matchAll(/drawable\/(silhouettes\/\w+)\.png/g)].map(m=>m[1])
    assert.equal(ids.length,6)
    for(const name of ids)assert.ok(picture(name).startsWith('data:image/png;'))
    if(last)assert.ok([2,3].includes(ids.filter((name,j)=>name!==last[j]).length))

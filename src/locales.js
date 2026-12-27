@@ -1,4 +1,4 @@
-// Place keys match the supplied flag codes in world.js. Each pair is [country, capital].
+// Place keys match the legacy country IDs in world.js. Each pair is [country, capital].
 export const translations = {
   ar: {
     title: "Tap Rush",

@@ -26,9 +26,10 @@ export function* itemFrames(five,d=1){
   yield {cells:cells.slice(),changed,valid:itemsMatch(cells,five)}
  }
 }
-export function itemView({cells,changed}){
+export function itemView({cells,changed},five){
+ const folder=five?'five-different/':'three-items/'
  return '<div class="grid items" style="--cols:3;--rows:2">'+cells.map((id,i)=>
-  `<div class="tile${changed===i?' newTile':''}">${id?`<img alt="" src="${picture(id)}">`:''}</div>`
+  `<div class="tile${changed===i?' newTile':''}">${id?`<img alt="" src="${picture(folder+id)}">`:''}</div>`
  ).join('')+'</div>'
 }
 

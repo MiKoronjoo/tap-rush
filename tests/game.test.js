@@ -7,8 +7,7 @@ const hasLine=cells=>winningCells(cells,3,3).size>0
 import { equation, isPrime, itemsMatch, itemFrames } from '../src/cards.js'
 import { connect, makeMaze, trace } from '../src/maze.js'
 import { compare, countTask, touching, palettes, circleDelay } from '../src/motion.js'
-import { places, worldPrompt } from '../src/world.js'
-import { existsSync } from 'node:fs'
+import { places, capitalPrompt } from '../src/world.js'
 import { languages } from '../src/i18n.js'
 import { countdown } from '../src/clock.js'
 import { chances, boardPicker, promptChance } from '../src/random.js'
@@ -219,11 +218,10 @@ test('equations, comparisons and primes have the requested truth value',()=>{
   }
  }
 })
-test('geography uses distinct countries for decoys and only available flags',()=>{
- for(const row of places)assert.ok(existsSync('drawable/'+row[0]+'flag.png'))
- for(const lang of ['fa','en'])for(const flag of [true,false]){
+test('capitals use distinct countries for decoys',()=>{
+ for(const lang of Object.keys(languages)){
   for(const valid of [true,false]){
-   const {country,other}=worldPrompt(places,flag,valid,lang)
+   const {country,other}=capitalPrompt(places,valid,lang)
    assert.equal(country===other,valid)
    assert.equal(country[lang==='fa'?4:2]===other[lang==='fa'?4:2],valid)
   }

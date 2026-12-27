@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {Resvg} from '@resvg/resvg-js'
 import {buildSync} from 'esbuild'
-import {places} from '../src/world.js'
+import {flagGroups} from '../src/flag-game.js'
 
 fs.mkdirSync('dist',{recursive:true})
 for(const dir of ['public','src']){
@@ -10,11 +10,15 @@ for(const dir of ['public','src']){
 }
 // Ship just the sprites in use, in a single local module for all three builds.
 const artwork={}
-for(const name of fs.readdirSync('drawable')){
- if(!/^(?:[ac]\d|(?:b|car0|an0|di|dice)\d+|m(?:\d+|mouse|cheese|nothing)|smiley|frowny)\.png$/.test(name)
-    && !places.some(([code])=>name===code+'flag.png'))continue
- artwork[name.slice(0,-4)]='data:image/png;base64,'+fs.readFileSync('drawable/'+name).toString('base64')
+function embed(id){
+ artwork[id]='data:image/png;base64,'+fs.readFileSync('drawable/'+id+'.png').toString('base64')
 }
+for(const folder of ['three-items','five-different','mouse-cheese','sad-smiley','pairs','silhouettes','dice','cars']){
+ for(const name of fs.readdirSync('drawable/'+folder)){
+  if(name.endsWith('.png'))embed(folder+'/'+name.slice(0,-4))
+ }
+}
+for(const {id} of flagGroups.flat())embed(id)
 fs.writeFileSync('dist/pictures.js',`const artwork=${JSON.stringify(artwork)}\nexport const picture=id=>artwork[id]\n`)
 for(const [font,set] of [['outfit','latin'],['vazirmatn','arabic']]){
  const dir='node_modules/@fontsource-variable/'+font

@@ -4,11 +4,11 @@
 
 <p align="center">
   <strong>One screen. Four players. Who taps first?</strong><br>
-  29 mini-games &nbsp;·&nbsp; 4 difficulty levels &nbsp;·&nbsp; 11 languages
+  v1.4.3 &nbsp;·&nbsp; 29 mini-games &nbsp;·&nbsp; 4 difficulty levels &nbsp;·&nbsp; 11 languages
 </p>
 
 <p align="center">
-  <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play v1.4.2 in your browser</strong></a> &nbsp;·&nbsp;
+  <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play in your browser</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.4.1">Release v1.4.1</a> &nbsp;·&nbsp;
   <a href="README.fa.md">راهنمای فارسی</a>
 </p>
@@ -74,6 +74,15 @@ The bar on the left shrinks from both ends. When it runs out, the prompt changes
 
 When a new timed prompt can be either true or false, the chance of a match is 40% on Easy and Medium, 30% on Hard and 25% on Insane. After eight consecutive misses, each new prompt gains 15 percentage points until a match resets the odds. On a board that fills one cell at a time, the available moves can force an outcome.
 
+**World’s Flags** draws from 115 flags. Each row gives the chance of drawing a flag from each tier. A mismatched name comes from the same tier as the flag. The match probability above is independent of the tier draw.
+
+| Difficulty | Easy (29) | Medium (29) | Hard (29) | Insane (28) |
+| --- | ---: | ---: | ---: | ---: |
+| Easy | 50% | 25% | 15% | 10% |
+| Medium | 20% | 50% | 20% | 10% |
+| Hard | 10% | 20% | 50% | 20% |
+| Insane | 10% | 15% | 25% | 50% |
+
 White Screen shows the bar only while the screen is white. Other games depend on motion, timing or the changing board.
 
 - **3 Items** and **5 Different** start with one picture visible. **Dice** keeps the dice on screen after a tap without showing the totals.
@@ -123,6 +132,8 @@ The package ID is `game.taprush.local`. The script creates a local debug key at 
 
 ### Add a game or language
 
+Game images live in per-game folders under `drawable/`. To add a flag, place its PNG in `drawable/flags/<tier>/` and pair the filename with its ISO region code in `src/flag-game.js`. The build embeds these images for offline play. The language picker uses separate SVGs.
+
 - Register a generator in `src/modes.js`. It receives `{difficulty, count, lang, t, num}`. Difficulty runs from 0 to 3. Yield frames with `{html, duration, valid, bar, mirror}`, with duration in milliseconds. Use `tick(elapsed, stage, ctx)` for moving scenes and `reveal` for feedback.
 - Add the game name and rule under the same ID in `src/i18n.js` and `src/locales.js`. For a new language, include the writing direction, country and capital names, and an SVG flag in `src/flags.js`.
 - See `src/engine.js` for scoring and seating, `src/play.js` for input and match flow, and `src/timing.js` for prompt durations.
@@ -131,4 +142,4 @@ The package ID is `game.taprush.local`. The script creates a local debug key at 
 
 Developed by **MiKoronjoo**. Tap Rush was directly inspired by **4 Player Reactor** by **Cool cherry trees**. Thank you for the idea of bringing friends together around a single screen.
 
-The geography games use data for 57 countries from the [World Bank population series](https://data.worldbank.org/indicator/SP.POP.TOTL) and the [2023 UN World Statistics Pocketbook](https://unstats.un.org/unsd/publications/pocketbook/files/world-stats-pocketbook-2023.pdf). The build bundles the Outfit and Vazirmatn fonts with their licenses.
+Population and Area use data for 57 countries from the [World Bank population series](https://data.worldbank.org/indicator/SP.POP.TOTL) and the [2023 UN World Statistics Pocketbook](https://unstats.un.org/unsd/publications/pocketbook/files/world-stats-pocketbook-2023.pdf). The build bundles the Outfit and Vazirmatn fonts with their licenses.

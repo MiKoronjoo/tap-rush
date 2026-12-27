@@ -34,7 +34,7 @@ export function* rolls(d=1){
 export function* dice({difficulty:d}){
  for(const {cells,index,valid} of rolls(d)){
   const html=grid(cells.map((v,i)=>`<div class="tile${i===index?' newTile':''}">${v?
-   `<img alt="${Math.abs(v)}" class="die ${v>0?'blue':'green'}" src="${picture('dice'+Math.abs(v))}">`:''}</div>`))
+   `<img alt="${Math.abs(v)}" class="die ${v>0?'blue':'green'}" src="${picture('dice/dice'+Math.abs(v))}">`:''}</div>`))
   yield {html,bar:true,valid,duration:timing.dice[d]}
  }
 }
@@ -57,7 +57,7 @@ export function* silhouettes(category,{difficulty:d}){
    cells[i]={id:pick(options).id,target,angle:rand(360),spin:(rand(2)?1:-1)*(.012+d*.007+Math.random()*.018)}
   })
   const snapshot=cells.map(c=>({...c}))
-  const html=grid(snapshot.map(({id,target})=>`<div class="tile"><i class="stencil${target?' target':''}" style="--sprite:url('${picture(id)}');background-color:${hues[category]}"></i></div>`))
+  const html=grid(snapshot.map(({id,target})=>`<div class="tile"><i class="stencil${target?' target':''}" style="--sprite:url('${picture('silhouettes/'+id)}');background-color:${hues[category]}"></i></div>`))
   let icons
   yield {html,valid,bar:true,duration,
    tick(ms,stage){

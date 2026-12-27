@@ -1,8 +1,7 @@
-import { picture } from './pictures.js'
 import { pick } from './random.js'
 import {translations} from './locales.js'
 
-// The supplied image names use their own codes (e.g. au is Austria, as is Australia).
+// Legacy place keys for capitals, population and area. These are not ISO codes.
 export const places=[
  ['ir','Iran','Tehran','ایران','تهران'],
  ['fr','France','Paris','فرانسه','پاریس'],
@@ -66,9 +65,9 @@ export function placeName(place,lang,capital=false){
  const local=translations[lang]?.places[place[0]]
  return local?local[+capital]:place[(lang==='fa'?3:1)+Number(capital)]
 }
-export function worldPrompt(pool,flag,valid,lang,previous){
+export function capitalPrompt(pool,valid,lang,previous){
  const country=pick(pool.filter(p=>p!==previous))
  const other=valid?country:pick(pool.filter(p=>p!==country))
- const top=flag?`<img class="flag" alt="" src="${picture(other[0]+'flag')}">`:placeName(other,lang,true)
+ const top=placeName(other,lang,true)
  return {country,other,html:`<div class="geo">${top}<span>${placeName(country,lang)}</span></div>`}
 }

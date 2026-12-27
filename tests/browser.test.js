@@ -4,7 +4,7 @@ import {modes} from '../src/modes.js'
 import {languages} from '../src/i18n.js'
 import {feedbackMs} from '../src/play.js'
 import {chromium} from 'playwright'
-import {existsSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
 let browser,server,url
@@ -216,6 +216,21 @@ async function challenge(id,difficulty=3,count=2,lang="en",seed=0){
  assert.equal(await p.getAttribute('.board','data-mode'),id)
  return p
 }
+test('flag images load offline and the same country is shown to both players',async()=>{
+ const p=await challenge('flags',3,2,'fa')
+ const imgs=p.locator('.flagQuiz img')
+ assert.equal(await imgs.count(),2)
+ assert.deepEqual(await p.locator('.flagQuiz span').allTextContents(),['آرژانتین','آرژانتین'])
+ for(const img of await imgs.all()){
+  assert.ok(await img.evaluate(async el=>{
+   await el.decode()
+   return el.src.startsWith('data:image/png;')&&el.naturalWidth===128
+  }))
+ }
+ await p.clock.runFor(800)
+ assert.deepEqual(await p.locator('.flagQuiz span').allTextContents(),['استرالیا','استرالیا'])
+ await p.close()
+})
 test('theme persists offline and only System default responds to a system change in play',async()=>{
  const p=await setup({colorScheme:'light'})
  const choose=async name=>{
@@ -565,7 +580,9 @@ test('continuous Count Shapes and Tracks retain geometry through several timer b
 test('About, selection bars, random game limit and quick-game length',async()=>{
  const p=await setup()
  await p.tap(action('about'))
- assert.match(await p.textContent('dialog'),/1\.4\.2[\s\S]*MiKoronjoo/)
+ const {version}=JSON.parse(readFileSync('package.json','utf8'))
+ assert.equal(await p.locator('.about bdi').first().textContent(),version)
+ assert.match(await p.textContent('dialog'),/MiKoronjoo/)
  const repo=p.locator('.about a.repository')
  assert.equal(await repo.getAttribute('href'),'https://github.com/MiKoronjoo/tap-rush')
  assert.equal(await repo.getAttribute('dir'),'ltr')

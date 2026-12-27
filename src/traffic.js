@@ -16,7 +16,7 @@ export function* pairs({difficulty:d}){
    id,top:i<9,offset:i%9,angle:rand(360),spin:(rand(2)?1:-1)*(.02+Math.random()*.04)
   }))
   const html=`<svg class="scene pairs" viewBox="0 0 600 400">${icons.map(icon=>
-   `<image href="${picture(icon.id)}" x="-71" y="-71" width="142" height="142"/>`).join('')}</svg>`
+   `<image href="${picture('pairs/'+icon.id)}" x="-71" y="-71" width="142" height="142"/>`).join('')}</svg>`
   let nodes,matched
   yield {html,duration:step*9,
    tick(ms,stage){
@@ -40,7 +40,7 @@ export function* pairs({difficulty:d}){
 }
 
 const vehicles=Array.from({length:12},(_,i)=>'car0'+i)
-const sprite=id=>`--sprite:url('${picture(id)}')`
+const sprite=id=>`--sprite:url('${picture('cars/'+id)}')`
 export function* cars({difficulty:d}){
  const target=pick(vehicles),others=vehicles.filter(id=>id!==target)
  const crossing=2400

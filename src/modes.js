@@ -8,23 +8,24 @@ import { positive } from './positive.js'
 import { dice, silhouettes } from './tiles.js'
 import { pairs, cars, fitting } from './traffic.js'
 import { mazeView, makeMaze } from './maze.js'
-import { worldPrompt, places } from './world.js'
+import { capitalPrompt, places } from './world.js'
+import { flags } from './flag-game.js'
 import { countdown } from './clock.js'
 import { findCircle, sadSmiley, countShapes, collision } from './motion.js'
 
 // Each generator is one continuous challenge. Its frames expire even when nobody taps.
 function* items(five,d){
  for(const frame of itemFrames(five,d)){
-  yield {html:itemView(frame),valid:frame.valid,bar:true,duration:timing[five?'five':'items'][d]}
+  yield {html:itemView(frame,five),valid:frame.valid,bar:true,duration:timing[five?'five':'items'][d]}
  }
 }
-function* world(flag,{difficulty:d,lang}){
+function* capitals({difficulty:d,lang}){
  const pool=places.slice(0,[16,30,44,places.length][d])
  let previous
  for(const valid of chances(d)){
-  const {country,html}=worldPrompt(pool,flag,valid,lang,previous)
+  const {country,html}=capitalPrompt(pool,valid,lang,previous)
   previous=country
-  yield {html,valid,bar:true,mirror:true,duration:timing[flag?'flags':'capitals'][d]}
+  yield {html,valid,bar:true,mirror:true,duration:timing.capitals[d]}
  }
 }
 export const modes={
@@ -56,8 +57,7 @@ export const modes={
  *mouse({difficulty:d}){
   for(const valid of chances(d))yield {html:mazeView(makeMaze(d,valid)),valid,bar:true,duration:[5600,4600,3650,2800][d]}
  },
- capitals:ctx=>world(false,ctx),
- flags:ctx=>world(true,ctx),
+ capitals,flags,
  *countdown({difficulty:d}){while(true)yield countdown(d)},
  *circle({difficulty:d}){while(true)yield findCircle(d)},
  *sad({difficulty:d}){while(true)yield sadSmiley(d)},

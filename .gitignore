@@ -29,25 +29,5 @@ Thumbs.db
 Desktop.ini
 
 # Unused source artwork and legacy ad resources
-/drawable/tapjoy_*
-/drawable/btn_get_it_free.png
-/drawable/computerbildbutton.png
-/drawable/fb_like.png
-/drawable/paypal_logo.png
-/drawable/flake.png
-/drawable/help.png
-/drawable/icon.png
-/drawable/icon4.png
-/drawable/negative.png
-/drawable/positive.png
-/drawable/g0[1-7].png
-/drawable/x0[1-6].png
-/drawable/afflag.png
-/drawable/luflag.png
-/drawable/mnflag.png
-/drawable/rqflag.png
-/drawable/smflag.png
-/drawable/snflag.png
-/drawable/szflag.png
-/drawable/twflag.png
-/drawable/vtflag.png
+/drawable/legacy/
+/drawable/positive/

@@ -82,7 +82,7 @@ export function sadSmiley(d){
  const interval=[780,580,420,290][d]
  const batch=[1,2,4,7][d]
  let next=interval,odd=-1,nodes
- const html=`<div class="grid faces" style="--cols:${cols};--rows:${rows};--happy:url(${picture('smiley')});--sad:url(${picture('frowny')})">${faces.map(f=>`<i style="background-color:${f.color};transform:rotate(${f.turn*90}deg)"></i>`).join('')}</div>`
+ const html=`<div class="grid faces" style="--cols:${cols};--rows:${rows};--happy:url(${picture('sad-smiley/smiley')});--sad:url(${picture('sad-smiley/frowny')})">${faces.map(f=>`<i style="background-color:${f.color};transform:rotate(${f.turn*90}deg)"></i>`).join('')}</div>`
  function change(index,ms){
   const face=faces[index],node=nodes[index]
   if(rand(2)){

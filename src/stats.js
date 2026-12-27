@@ -1,5 +1,5 @@
 // World Bank, WDI 2023: SP.POP.TOTL (people), UN World Statistics Pocketbook 2023 (square km).
-// Keys are the sprite codes in world.js, not ISO codes.
+// Keys are the legacy place IDs in world.js, not ISO codes.
 export const stats={
  ir:[90608707,1630848], // IRN
  fr:[68552653,551500], // FRA

@@ -54,7 +54,7 @@ export function makeMaze(d,valid){
 export function mazeView({grid,mouse,cheese}){
  const w=grid[0].length*60+60,h=grid.length*40+20
  const sprite=(id,x,y,width,height,sx=false,sy=false)=>
-  `<image href="${picture('m'+id)}" width="${width}" height="${height}" transform="translate(${x+(sx?width:0)} ${y+(sy?height:0)}) scale(${sx?-1:1} ${sy?-1:1})"/>`
+  `<image href="${picture('mouse-cheese/m'+id)}" width="${width}" height="${height}" transform="translate(${x+(sx?width:0)} ${y+(sy?height:0)}) scale(${sx?-1:1} ${sy?-1:1})"/>`
  let html=''
  for(const bottom of [false,true]){
   const y=bottom?h-10:0
