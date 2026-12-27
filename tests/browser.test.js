@@ -73,6 +73,27 @@ test('PWA works offline and persists Persian, difficulty and seats',async()=>{
  await p.tap(action('home'))
  await p.close()
 })
+test('default locale follows the device, handles unavailable settings and respects a manual selection',async()=>{
+ const p=await setup({locale:'pt-BR'})
+ const locale=()=>p.getAttribute('html','lang')
+ assert.equal(await locale(),'pt')
+ await p.click(action('sound'))
+ await p.addInitScript(()=>Object.defineProperty(navigator,'language',{get(){
+  if(location.hash==='#blocked')throw Error('Language unavailable')
+  return location.hash.slice(1)||undefined
+ }}))
+ for(const [code,expected] of [['fa-IR','fa'],['zh-Hans-CN','zh'],['ja-JP','en'],['blocked','en'],['','en']]){
+  await p.goto(url+'/#'+code)
+  await p.reload()
+  assert.equal(await locale(),expected)
+ }
+ await p.click(action('language'))
+ await p.click(action('locale')+'[data-n="de"]')
+ await p.goto(url+'/#blocked')
+ await p.reload()
+ assert.equal(await locale(),'de')
+ await p.close()
+})
 test('all eleven language options have offline SVG flags, localized settings and persistent direction',async()=>{
  const p=await setup({locale:'ar-EG',viewport:{width:360,height:720}})
  assert.equal(await p.getAttribute('html','lang'),'ar')
@@ -319,15 +340,27 @@ test('moving shapes stay frozen during feedback and pause; repeat inputs cannot 
   await p.close()
  }
 })
-test('items start empty and fill in sequence while offline',async()=>{
+test('items show one image immediately and fill in sequence while offline',async()=>{
  for(const id of ['items','five']){
   const p=await challenge(id)
   assert.equal(await p.locator('.tile').count(),6)
   for(let n=0;n<8;n++){
-   assert.equal(await p.locator('.tile img').count(),Math.min(n,6))
+   assert.equal(await p.locator('.tile img').count(),Math.min(n+1,6))
    await p.clock.runFor(300)
   }
   assert.ok(await p.locator('.tile img').evaluateAll(imgs=>imgs.every(x=>x.naturalWidth>0)))
+  await p.close()
+ }
+})
+test('dice leave the prompt intact after both good and bad taps',async()=>{
+ for(const [delay,result] of [[100,'bad'],[1050,'good']]){
+  const p=await challenge('dice')
+  await p.clock.runFor(delay)
+  const rule=await p.locator('.rule').allTextContents()
+  await p.keyboard.press('l')
+  assert.equal(await p.locator('.pad.'+result).count(),1)
+  assert.deepEqual(await p.locator('.rule').allTextContents(),rule)
+  assert.equal(await p.locator('.totals').count(),0)
   await p.close()
  }
 })
@@ -420,7 +453,7 @@ test('new animated modes score offline and reveal the target on a correct tap',a
   ['arrow',80,'.aligned.arrow'],['tee',80,'.aligned.tee'],['tracks',80,'.aligned.tracks'],
   ['cars',2205,'.carFound'],['pairs',1050,'.paired'],['fitting',400,'.fitting circle'],
   ['animals',240,'.stencil.target'],['flying',240,'.stencil.target'],['manmade',240,'.stencil.target'],
-  ['positive',3450,'.positiveSign'],['dice',1050,'.totals']
+  ['positive',3450,'.positiveSign']
  ]){
   const p=await challenge(id)
   await p.clock.runFor(ms)
@@ -466,6 +499,8 @@ test('Persian geography keeps both values aligned with the named countries on a 
    assert.ok(Math.abs(value.x+value.width/2-name.x-name.width/2)<1)
   }
   assert.equal(await grid.locator('strong').evaluate(el=>getComputedStyle(el).direction),'ltr')
+  const sizes=await grid.evaluate(e=>['bdi','strong'].map(s=>parseFloat(getComputedStyle(e.querySelector(s)).fontSize)/parseFloat(getComputedStyle(e).fontSize)))
+  assert.ok(Math.abs(sizes[0]-1.5)<.01&&Math.abs(sizes[1]-3.78)<.01)
   await p.close()
  }
 })
@@ -530,7 +565,7 @@ test('continuous Count Shapes and Tracks retain geometry through several timer b
 test('About, selection bars, random game limit and quick-game length',async()=>{
  const p=await setup()
  await p.tap(action('about'))
- assert.match(await p.textContent('dialog'),/1\.4\.1[\s\S]*MiKoronjoo/)
+ assert.match(await p.textContent('dialog'),/1\.4\.2[\s\S]*MiKoronjoo/)
  const repo=p.locator('.about a.repository')
  assert.equal(await repo.getAttribute('href'),'https://github.com/MiKoronjoo/tap-rush')
  assert.equal(await repo.getAttribute('dir'),'ltr')

@@ -40,7 +40,7 @@ export function* illusion(kind,{difficulty:d}){
  const rail=kind==='tracks'?rails():''
  const start=rand(360),rotation=rand(2)?-.012:.012
  let elapsed=0,first=true
- for(const equal of chances()){
+ for(const equal of chances(d)){
   const a=kind==='arrow'?76+rand(90):kind==='tee'?148+rand(56):95+rand(70)
   const diff=[.36,.25,.16,.09][d]+Math.random()*.09
   const b=equal?a:Math.round(a*(1+(rand(2)?1:-1)*diff))

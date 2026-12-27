@@ -148,7 +148,7 @@ export function* countShapes({difficulty:d,count,num}){
  const symbol=id=>`<svg viewBox="-12 -12 24 24" fill="${paint[id]}">${shape(id,11)}</svg>`
  const duration=4000
  let nodes,task,offset=0
- for(const valid of chances()){
+ for(const valid of chances(d)){
   task=countTask(d,valid,ids,task)
   const {a,b,op,n,byShape}=task
   const test=symbol(a)+(op==='<'?'&lt;':op==='>'?'&gt;':'=')+(byShape?symbol(b):num(n))

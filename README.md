@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play in your browser</strong></a> &nbsp;·&nbsp;
+  <a href="https://mikoronjoo.github.io/tap-rush/"><strong>Play v1.4.2 in your browser</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/MiKoronjoo/tap-rush/releases/tag/v1.4.1">Release v1.4.1</a> &nbsp;·&nbsp;
   <a href="README.fa.md">راهنمای فارسی</a>
 </p>
@@ -66,13 +66,18 @@ The bar on the left shrinks from both ends. When it runs out, the prompt changes
 | World’s Capitals, Population, Area | 2 | 2 | 1.5 | 1.5 |
 | World’s Flags, Illusion (Arrow, T, Tracks) | 3 | 1.5 | 1 | 0.8 |
 | ABC | 6 | 4 | 2 | 1 |
-| Equations, Count Shapes | 4 | 4 | 4 | 4 |
+| Equations | 4 | 3.5 | 3 | 2.5 |
+| Count Shapes | 4 | 4 | 4 | 4 |
 | Tic-Tac-Toe, Silhouettes (Animals, Flying, Manmade) | 1 | 0.8 | 0.5 | 0.3 |
 | Dice | 4 | 2 | 1.5 | 1 |
 | Mouse Cheese | 5.6 | 4.6 | 3.65 | 2.8 |
 
+When a new timed prompt can be either true or false, the chance of a match is 40% on Easy and Medium, 30% on Hard and 25% on Insane. After eight consecutive misses, each new prompt gains 15 percentage points until a match resets the odds. On a board that fills one cell at a time, the available moves can force an outcome.
+
 White Screen shows the bar only while the screen is white. Other games depend on motion, timing or the changing board.
 
+- **3 Items** and **5 Different** start with one picture visible. **Dice** keeps the dice on screen after a tap without showing the totals.
+- **Mouse Cheese** uses a 4×4 maze on Easy through Hard and a 5×5 maze on Insane.
 - **Countdown** hides the numbers partway through. Tap at zero or up to 10 seconds later. Even a slightly early tap loses a point. The signed difference replaces the countdown after a hit.
 - **Find Circle** hides a slow red circle behind moving squares. **Sad Smiley** asks you to spot a frown among rotating faces. A correct hit reveals the target.
 - **Colliding Shapes** counts contact between the actual polygon edges. The center column disappears after a tap. In **Fitting Ball**, decide whether the ball will clear both edges of the gap.
@@ -88,7 +93,7 @@ After a hit the game shows the result for 1.7 seconds, or 1.15 seconds with fast
 
 If an older version remains open after an update, close all Tap Rush tabs and reopen it.
 
-The game follows the browser language on first launch and stores preferences locally. It supports English, Persian, Arabic, Russian, Spanish, Portuguese, German, Turkish, Simplified Chinese, Hindi and French.
+The game follows the device language until you choose a language yourself. If the device language is unavailable or unsupported, the game opens in English. Preferences are stored locally. It supports English, Persian, Arabic, Russian, Spanish, Portuguese, German, Turkish, Simplified Chinese, Hindi and French.
 
 ## Development
 

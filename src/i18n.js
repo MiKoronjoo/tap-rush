@@ -36,7 +36,7 @@ export const languages = {
    mouse:['Mouse Cheese','Tap if a path connects the mouse to the cheese!'],
    capitals:['World’s Capitals','Tap when the capital matches the country!'],
    flags:['World’s Flags','Tap when the flag matches the country!'],
-   countdown:['Countdown','Tap at zero or up to 10 seconds after!'],
+   countdown:['Countdown','Tap when the countdown reaches zero!'],
    circle:['Find Circle','Tap when you spot the red circle!'],
    sad:['Sad Smiley','Tap when you spot a sad face!'],
    count:['Count Shapes','Tap when the shape counts match the rule!'],
@@ -95,7 +95,7 @@ export const languages = {
    mouse:['موش و پنیر','اگر مسیر موش به پنیر می‌رسد بزن!'],
    capitals:['پایتخت‌های جهان','اگر پایتخت کشور درست است بزن!'],
    flags:['پرچم‌های جهان','اگر پرچم کشور درست است بزن!'],
-   countdown:['شمارش معکوس','از صفر تا ۱۰ ثانیه بعدش بزن!'],
+   countdown:['شمارش معکوس','هر موقع شمارنده به صفر رسید بزن!'],
    circle:['دایره را پیدا کن','وقتی دایرهٔ قرمز را دیدی بزن!'],
    sad:['صورت غمگین','وقتی صورت غمگین دیدی بزن!'],
    count:['شمارش شکل‌ها','اگر تعداد شکل‌ها با شرط می‌خواند بزن!'],
@@ -121,3 +121,13 @@ export const languages = {
  ...Object.fromEntries(Object.entries(translations).map(([id,t])=>[id,{logo:'./logo.svg',...t}]))
 }
 export const number = (n,locale) => n.toLocaleString(locale,{useGrouping:false})
+
+export function deviceLanguage(){
+ try{
+  const primary=navigator.language?.trim().toLowerCase().split(/[-_]/)[0]
+  if(Object.hasOwn(languages,primary))return primary
+ }catch{
+  // Some embedded browsers block reading the device locale.
+ }
+ return 'en'
+}

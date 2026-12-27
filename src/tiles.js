@@ -1,4 +1,4 @@
-import { chances, rand, pick } from './random.js'
+import { boardPicker, chances, rand, pick } from './random.js'
 import { shuffled } from './engine.js'
 import { picture } from './pictures.js'
 import { slots } from './cards.js'
@@ -7,47 +7,35 @@ import { timing } from './timing.js'
 const grid=tiles=>`<div class="grid items" style="--cols:3;--rows:2">${tiles.join('')}</div>`
 
 // Signed pips encode both color and value. Replace exactly one die per step.
-export function* rolls(){
+export function* rolls(d=1){
  const cells=Array(6).fill(0)
+ const faces=[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]
+ // The initial pair of green dice is already one non-matching prompt.
+ const choose=boardPicker(d,1)
  cells[slots[0]]=-(1+rand(6))
  cells[slots[1]]=-(1+rand(6))
- let misses=0,recovery=[]
  for(let n=2;;n++){
   const index=n===2?-1:slots[(n-1)%6]
-  if(n>2){
+  if(index>=0){
    const old=cells[index]
-   cells[index]=0
-   const balance=-cells.reduce((a,b)=>a+b,0)
-   let die=(1+rand(6))*(rand(2)?1:-1)
-   if(die===old)die=-die
-   if(balance&&Math.abs(balance)<=6&&balance!==old&&Math.random()<.38)die=balance
-   if(misses>=10&&!recovery.length){
-    // Within a full turn of the grid, a shuffled balanced set guarantees a match.
-    const order=shuffled(slots)
-    cells[index]=old
-    for(let i=0;i<6;i+=2){
-     const a=order[i],b=order[i+1]
-     const pip=pick([1,2,3,4,5,6].filter(v=>v!==cells[a]&&-v!==cells[b]))
-     recovery[a]=pip
-     recovery[b]=-pip
-    }
-   }
-   cells[index]=recovery[index]??die
+   const sum=cells.reduce((a,b)=>a+b,0)-old
+   const outgoing=cells[slots[n%6]]
+   // Prefer decoys that leave an attainable total for the next replacement.
+   cells[index]=choose(faces.filter(v=>v!==old),v=>sum+v===0,v=>{
+    const needed=outgoing-sum-v
+    return needed!==0&&Math.abs(needed)<=6
+   })
   }
   const blue=cells.reduce((sum,v)=>sum+Math.max(0,v),0)
   const green=cells.reduce((sum,v)=>sum+Math.max(0,-v),0)
-  const valid=blue>0&&blue===green
-  if(valid){misses=0;recovery=[]}
-  else misses++
-  yield {cells:cells.slice(),index,valid,blue,green}
+  yield {cells:cells.slice(),index,valid:blue===green,blue,green}
  }
 }
-export function* dice({difficulty:d,num}){
- for(const {cells,index,valid,blue,green} of rolls()){
+export function* dice({difficulty:d}){
+ for(const {cells,index,valid} of rolls(d)){
   const html=grid(cells.map((v,i)=>`<div class="tile${i===index?' newTile':''}">${v?
    `<img alt="${Math.abs(v)}" class="die ${v>0?'blue':'green'}" src="${picture('dice'+Math.abs(v))}">`:''}</div>`))
-  yield {html,bar:true,valid,duration:timing.dice[d],
-   reveal:()=>`<bdi dir="ltr" class="totals"><span>● ${num(blue)}</span> ${blue===green?'=':blue>green?'&gt;':'&lt;'} <span>● ${num(green)}</span></bdi>`}
+  yield {html,bar:true,valid,duration:timing.dice[d]}
  }
 }
 
@@ -58,7 +46,7 @@ const hues={animals:'#f38b22',flying:'#8cd5ff',manmade:'#dfd681'}
 export function* silhouettes(category,{difficulty:d}){
  const duration=timing[category][d]
  const cells=Array(6).fill(null)
- for(const valid of chances()){
+ for(const valid of chances(d)){
   // Retire old targets first, so a change of truth only affects the chosen tiles.
   const indexes=shuffled(slots).sort((a,b)=>Number(!!cells[b]?.target)-Number(!!cells[a]?.target))
   const changed=indexes.slice(0,cells[0]?2+rand(2):6)

@@ -102,10 +102,11 @@ body.playing #app{padding:0}
 .paused .win{animation-play-state:paused}
 .pairs .paired{filter:drop-shadow(0 0 7px #62ff75)}
 .mirrored>div:has(.countryQuiz),.mirrored>div:has(.letters){width:100%}
-.countryQuiz{width:min(96cqw,180cqh);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 10% minmax(0,1fr);align-items:center;font-size:min(5cqw,8cqh);overflow-wrap:anywhere;line-height:1.16;gap:1cqh 0;text-align:center}
+.countryQuiz{width:min(96cqw,180cqh);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 17% minmax(0,1fr);align-items:center;font-size:min(5cqw,8cqh);overflow-wrap:anywhere;line-height:1.16;gap:1cqh 0;text-align:center}
 .countryQuiz small{grid-column:1/-1;font-weight:600;opacity:.8;font-size:.73em}
 .countryQuiz bdi,.countryQuiz strong{color:#ffcb54;white-space:normal;text-wrap:balance}
-.countryQuiz strong{font-size:1.26em}
+.countryQuiz bdi{font-size:1.5em;line-height:1.1}
+.countryQuiz strong{font-size:3.78em;line-height:.76;white-space:nowrap}
 [data-theme=light] .countryQuiz :is(bdi,strong){color:#9e4b00}
 .countryQuiz span{visibility:hidden;font-size:.72em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .review .countryQuiz span{visibility:visible}
@@ -120,10 +121,6 @@ body.playing #app{padding:0}
 .review .stencil.target{background:#23ff43!important}
 .die.green{filter:brightness(1.8) saturate(1.2)}
 .die.blue{filter:hue-rotate(95deg) brightness(1.86)}
-.totals span:first-child{color:#68b5ff}
-.totals span:last-child{color:#58ff82}
-[data-theme=light] .totals span:first-child{color:#134abe}
-[data-theme=light] .totals span:last-child{color:#00753b}
 .traffic{display:flex;align-items:center;justify-content:space-between;width:min(100cqw,165cqh);height:min(100cqh,70cqw)}
 .road{position:relative;overflow:hidden;border:1px solid #80808066;width:77%;height:100%}
 .car{position:absolute;transform:translate(-50%,-50%) scaleX(-1)}

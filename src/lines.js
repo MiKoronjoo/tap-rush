@@ -1,4 +1,4 @@
-import {pick,rand} from './random.js'
+import {boardPicker,pick,rand} from './random.js'
 import {timing} from './timing.js'
 
 // Collect all winning cells, including intersecting runs and both diagonals.
@@ -16,7 +16,7 @@ export function winningCells(cells,width,length){
  return wins
 }
 
-export function* turns(four,up=four&&!!rand(2)){
+export function* turns(four,up=four&&!!rand(2),choose=boardPicker(1)){
  const w=four?7:3,h=four?5:3
  const cells=Array(w*h).fill(0)
  const step=up?-w:w
@@ -24,7 +24,11 @@ export function* turns(four,up=four&&!!rand(2)){
  if(four)yield {cells:cells.slice(),wins,index:-1,up}
  for(let turn=0;turn<cells.length;turn++){
   const free=cells.flatMap((v,i)=>!v&&(!four||cells[i+step]!==0)?[i]:[])
-  const index=pick(free)
+  const index=four?pick(free):choose(free,i=>{
+   const next=cells.slice()
+   next[i]=1+turn%2
+   return winningCells(next,w,3).size>0
+  })
   cells[index]=1+turn%2
   const previous=wins
   wins=winningCells(cells,w,four?4:3)
@@ -36,7 +40,8 @@ const marks=['','<path d="M12 12L88 88M88 12L12 88"/>','<circle cx="50" cy="50" 
 export function* lineGame(four,{difficulty:d}){
  const w=four?7:3,h=four?5:3
  const pace=four?[810,575,405,305][d]:timing.line[d]
- while(true)for(const {cells,wins,index,previous,up} of turns(four)){
+ const choose=boardPicker(d)
+ while(true)for(const {cells,wins,index,previous,up} of turns(four,undefined,choose)){
   const valid=wins.size>0
   const row=Math.floor(index/w)
   const drop=four&&index>=0?(up?row-h:1+row)*100:0

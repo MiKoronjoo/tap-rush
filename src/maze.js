@@ -36,7 +36,7 @@ export function trace(grid,row){
 }
 
 export function makeMaze(d,valid){
- const w=2+d,h=[3,4,4,5][d]
+ const w=d===3?5:4,h=w
  for(let attempt=0;attempt<=32;attempt++){
   const grid=Array.from({length:h},()=>Array.from({length:w},()=>{
    const flip=rand(3)

@@ -7,7 +7,7 @@ export const timing={
  flash:quick,colors:[2000,1000,500,400],items:quick,five:quick,
  capitals:countries,population:countries,area:countries,
  flags:visual,arrow:visual,tee:visual,tracks:visual,
- abc:[6000,4000,2000,1000],math:[4000,4000,4000,4000],
+ abc:[6000,4000,2000,1000],math:[4000,3500,3000,2500],
  line:rapid,animals:rapid,flying:rapid,manmade:rapid,
  dice:[4000,2000,1500,1000]
 }

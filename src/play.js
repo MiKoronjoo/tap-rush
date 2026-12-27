@@ -38,6 +38,7 @@ export function startMatch(options,ui){
  const ctx={t,num,lang,difficulty,count}
  let timer,animation,paused=false,pausedAt,deadline,pending
  let frames,frame,started,drift,missed,reviewStart,played
+ const resize=new ResizeObserver(()=>frame?.layout?.(stage))
  function stop(){
   clearTimeout(timer)
   cancelAnimationFrame(animation)
@@ -49,6 +50,7 @@ export function startMatch(options,ui){
   timer=setTimeout(fn,time)
  }
  function resetBoard(){
+  resize.disconnect()
   board.dataset.mode=match.mode
   board.classList.remove('white','review')
   bar.hidden=true
@@ -118,6 +120,10 @@ export function startMatch(options,ui){
   stage.className='stage'+(frame.mirror?' mirrored':'')
   if(frame.refresh)frame.refresh(stage)
   else stage.innerHTML=frame.mirror&&count>1?`<div class="flip">${body}</div><div>${body}</div>`:body
+  if(frame.layout){
+   frame.layout(stage)
+   resize.observe(stage)
+  }
   started=performance.now()
   match.present(!!frame.valid,started)
   if(frame.tick||frame.bar||drift)animate()
@@ -194,6 +200,7 @@ export function startMatch(options,ui){
   wait(present,frame.duration-played)
  }
  function finish(){
+  resize.disconnect()
   const max=Math.max(...match.scores)
   const winners=match.scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0)
   const title=count===1?t.practice:winners.length>1?t.tie:player(winners[0])+' '+t.wins
@@ -241,7 +248,10 @@ export function startMatch(options,ui){
    arena.classList.remove('paused')
    advance(true)
   }
-  if(action==='home')home()
+  if(action==='home'){
+   resize.disconnect()
+   home()
+  }
   if(action==='replay')ui.replay()
  }
  function key(code){

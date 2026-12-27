@@ -1,4 +1,4 @@
-import { chances, rand, pick } from './random.js'
+import { rand, pick } from './random.js'
 import { shuffled } from './engine.js'
 import { picture } from './pictures.js'
 
@@ -79,7 +79,11 @@ export function* cars({difficulty:d}){
 }
 
 export function* fitting({difficulty:d}){
- for(const fits of chances()){
+ // This mode has no timed bar. Keep its original gap distribution.
+ let misses=0
+ while(true){
+  const fits=misses>=4||Math.random()<.36
+  misses=fits?0:misses+1
   const gap=82+rand(110)
   const center=122+rand(157)
   const margin=[32,23,14,7][d]+rand(18)

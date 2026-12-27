@@ -4,13 +4,51 @@ import { Match, handicap, seats, keys, wander } from '../src/engine.js'
 import { modes } from '../src/modes.js'
 import { winningCells } from '../src/lines.js'
 const hasLine=cells=>winningCells(cells,3,3).size>0
-import { equation, isPrime, itemsMatch, itemFrames, itemOpening } from '../src/cards.js'
+import { equation, isPrime, itemsMatch, itemFrames } from '../src/cards.js'
 import { connect, makeMaze, trace } from '../src/maze.js'
 import { compare, countTask, touching, palettes, circleDelay } from '../src/motion.js'
 import { places, worldPrompt } from '../src/world.js'
 import { existsSync } from 'node:fs'
 import { languages } from '../src/i18n.js'
 import { countdown } from '../src/clock.js'
+import { chances, boardPicker, promptChance } from '../src/random.js'
+
+test('timed prompts use each base rate through eight misses and then ramp until a hit',t=>{
+ const rng=t.mock.method(Math,'random',()=>0)
+ for(const [d,base] of [.4,.4,.3,.25].entries()){
+  const prompts=chances(d)
+  const choose=boardPicker(d)
+  const next=()=>choose([false,true],Boolean)
+  rng.mock.mockImplementation(()=>base)
+  for(let i=0;i<8;i++){
+   assert.equal(promptChance(d,i),base)
+   assert.equal(prompts.next().value,false)
+   assert.equal(next(),false)
+  }
+  assert.equal(promptChance(d,8),Math.round(base*100+15)/100)
+  assert.equal(prompts.next().value,true)
+  assert.equal(next(),true)
+  assert.equal(prompts.next().value,false)
+  assert.equal(next(),false)
+  assert.equal(promptChance(d,15),1)
+  rng.mock.mockImplementation(()=>base-.001)
+  assert.equal(prompts.next().value,true)
+  assert.equal(next(),true)
+ }
+})
+
+test('each independent bar mode uses the selected difficulty for its truth value',t=>{
+ const rng=t.mock.method(Math,'random',()=>0)
+ for(const [difficulty,rate] of [.4,.4,.3,.25].entries()){
+  for(const id of 'colors math mouse capitals flags count arrow tee tracks population area abc animals flying manmade'.split(' ')){
+   for(const roll of [rate-.001,rate]){
+    rng.mock.mockImplementation(()=>roll)
+    const frame=modes[id]({difficulty,lang:'en',t:languages.en,num:String,count:2}).next().value
+    assert.equal(frame.valid,roll<rate,id+' '+difficulty)
+   }
+  }
+ }
+})
 
 test('every difficulty judges before rounding and gives ten seconds after zero',()=>{
  const ctx={t:languages.fa,lang:'fa',num:String}
@@ -103,6 +141,10 @@ test('new translations cover the menu, feedback, prompts, countries and capitals
   }
  }
 })
+test('countdown prompts focus on zero in all languages',()=>{
+ assert.equal(languages.fa.games.countdown[1],'هر موقع شمارنده به صفر رسید بزن!')
+ for(const t of Object.values(languages))assert.doesNotMatch(t.games.countdown[1],/10|۱۰|١٠/)
+})
 test('all modes support all 11 languages and all four levels',()=>{
  assert.ok(hasLine([1,0,0,0,1,2,2,0,1]))
  assert.ok(!hasLine([1,0,0,0,2,2,2,0,1]))
@@ -137,6 +179,8 @@ test('maze follows crossing strands independently and all mirrored tiles are rev
  for(let i=0;i<1000;i++){
   const valid=i%3===0
   const {grid,mouse,cheese}=makeMaze(i%4,valid)
+  assert.equal(grid.length,i%4===3?5:4)
+  assert.ok(grid.every(row=>row.length===grid.length))
   const exit=trace(grid,mouse)
   assert.equal(exit.right&&exit.row===cheese,valid)
  }
@@ -145,10 +189,12 @@ test('both item games fill one slot at a time and wrap after the sixth',()=>{
  for(const five of [false,true]){
   const frames=itemFrames(five)
   let prev=frames.next().value.cells, misses=0
-  assert.ok(prev.every(id=>id===null))
+  assert.equal(prev.filter(Boolean).length,1)
+  assert.ok(prev[0])
   for(let n=0;n<500;n++){
    const {cells,changed,valid}=frames.next().value
-   assert.equal(changed,[0,1,2,5,4,3][n%6])
+   assert.equal(changed,[1,2,5,4,3,0][n%6])
+   assert.notEqual(cells[changed],prev[changed])
    assert.ok(cells[changed])
    assert.ok(cells.every((v,i)=>i===changed||v===prev[i]))
    assert.equal(valid,itemsMatch(cells,five))
@@ -207,7 +253,9 @@ test('all timed modes have exact bar durations in every difficulty',()=>{
   ['capitals population area',[2000,2000,1500,1500]],
   ['flags arrow tee tracks',[3000,1500,1000,800]],
   ['abc',[6000,4000,2000,1000]],
-  ['math count',[4000,4000,4000,4000]],
+  ['math',[4000,3500,3000,2500]],
+  ['mouse',[5600,4600,3650,2800]],
+  ['count',[4000,4000,4000,4000]],
   ['line animals flying manmade',[1000,800,500,300]],
   ['dice',[4000,2000,1500,1000]]
  ]){
@@ -262,14 +310,6 @@ test('n+5 accepted hits end a mode across all players even if every hit was a mi
  }
 })
 
-test('3 Items reserves exactly 4% of opening rolls for a triple among the first six',()=>{
- const deck=['a','b','c','d','e']
- for(let i=0;i<1000;i++){
-  const cells=itemOpening(deck,i/1000)
-  assert.equal(cells.length,6)
-  assert.equal(itemsMatch(cells,false),i<40)
- }
-})
 test('ball transit and polygon motion use the new speed multipliers at every level',t=>{
  t.mock.method(Math,'random',()=>.5)
  for(let difficulty=0;difficulty<4;difficulty++){

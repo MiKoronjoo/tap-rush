@@ -1,6 +1,6 @@
 import { picture } from './pictures.js'
 import { shuffled } from './engine.js'
-import { rand,pick } from './random.js'
+import { boardPicker,rand,pick } from './random.js'
 import { number } from './i18n.js'
 
 export const ink=['#ff4949','#4285ff','#33e360','#bf68ff','#ffdb27','#ff9626','#ffffff','#ff6aa4']
@@ -9,48 +9,21 @@ export function itemsMatch(cells,five){
  const items=cells.filter(item=>item!==null)
  return five?new Set(items).size===5:items.some(id=>items.filter(x=>x===id).length>=3)
 }
-// Draw a six-cell opening as a single event. A winning opening includes
-// three copies at random positions. All other openings cap each icon at two.
-export function itemOpening(deck,roll=Math.random()){
- const pool=shuffled(deck)
- if(roll<.04){
-  const [winner,...others]=pool
-  return shuffled([winner,winner,winner,...shuffled([...others,...others]).slice(0,3)])
- }
- return shuffled([...pool,...pool]).slice(0,6)
-}
-export function* itemFrames(five){
+export function* itemFrames(five,d=1){
  const deck=shuffled(Array.from({length:five?7:6},(_,i)=>(five?'a':'c')+i)).slice(0,5)
- const opening=five?null:itemOpening(deck)
  const cells=Array(6).fill(null)
- let drought=0
+ const choose=boardPicker(d)
  for(let step=0;;step++){
-  if(step){
-   const slot=slots[(step-1)%6]
-   const old=cells[slot]
-   cells[slot]=null
-   const existing=cells.filter(x=>x!==null)
-   const distinct=[...new Set(existing)]
-   const fresh=deck.filter(id=>!existing.includes(id))
-   const options=deck.filter(id=>id!==old)
-   let next=pick(options)
-   if(five){
-    // Favor duplicates while allowing a rare missing icon to complete the set.
-    const repeat=distinct.filter(id=>id!==old)
-    const unused=fresh.filter(id=>id!==old)
-    if(drought>=11)next=pick(fresh)
-    else if(repeat.length && (!unused.length||Math.random()<.58))next=pick(repeat)
-    else if(unused.length)next=pick(unused)
-   }else if(step<=6){
-    next=opening[step-1]
-   }else if(drought>=10){
-    next=distinct.sort((a,b)=>existing.filter(x=>x===b).length-existing.filter(x=>x===a).length)[0]
-   }
-   cells[slot]=next
-  }
-  const valid=itemsMatch(cells,five)
-  drought=valid?0:drought+1
-  yield {cells:cells.slice(),changed:slots[(step-1)%6],valid}
+  const changed=slots[step%6]
+  const choices=deck.filter(id=>id!==cells[changed])
+  const remaining=cells.filter((v,i)=>v!==null&&i!==changed)
+  const distinct=new Set(remaining)
+  // When the board is too sparse to win, build up to a playable position.
+  const prepare=id=>five
+   ?distinct.size<4&&!distinct.has(id)
+   :remaining.length>=2&&distinct.size===remaining.length&&distinct.has(id)
+  cells[changed]=choose(choices,id=>itemsMatch([...remaining,id],five),prepare)
+  yield {cells:cells.slice(),changed,valid:itemsMatch(cells,five)}
  }
 }
 export function itemView({cells,changed}){

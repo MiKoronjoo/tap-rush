@@ -1,4 +1,4 @@
-import { languages, number } from './i18n.js'
+import { languages, number, deviceLanguage } from './i18n.js'
 import {languageFlag} from './flags.js'
 import { group, icon, level, accents, doodles } from './art.js'
 import { keys } from './engine.js'
@@ -8,13 +8,13 @@ import { startMatch } from './play.js'
 const app=document.querySelector('#app'), dialog=document.querySelector('#dialog')
 const ids=Object.keys(modes)
 const scales={points:[1,2,3,4,5,10,20,100],modeCount:[1,2,3,5,10,15,20,0]}
-const locale=navigator.language.split('-')[0]
-const defaults={lang:languages[locale]?locale:'en',theme:'dark',count:2,difficulty:1,sound:true,
+const defaults={lang:deviceLanguage(),theme:'dark',count:2,difficulty:1,sound:true,
  modes:ids,points:2,modeCount:0,fast:false,random:true,adaptive:true,vibration:true,loss:false,skip:true}
-let cfg={...defaults}
+let cfg={...defaults},manualLanguage=false
 try{
  const stored=JSON.parse(localStorage.getItem('taprush.v1'))
  Object.assign(cfg,stored)
+ manualLanguage=Object.hasOwn(languages,stored?.lang)
  cfg.modes=ids.filter(id=>!stored?.excluded?.includes(id))
  if(!scales.points.includes(cfg.points))cfg.points=2
  if(!scales.modeCount.includes(cfg.modeCount))cfg.modeCount=0
@@ -31,7 +31,7 @@ window.tapRushSystemTheme=applyTheme
 systemScheme.addEventListener('change',applyTheme)
 applyTheme()
 function save(){
- try{localStorage.setItem('taprush.v1',JSON.stringify({...cfg,excluded:ids.filter(id=>!cfg.modes.includes(id))}))}catch{}
+ try{localStorage.setItem('taprush.v1',JSON.stringify({...cfg,lang:manualLanguage?cfg.lang:undefined,excluded:ids.filter(id=>!cfg.modes.includes(id))}))}catch{}
 }
 let t,match,installPrompt,audio
 function tone(kind){
@@ -101,7 +101,7 @@ function help(){
 function about(){
  modal(t.about,`<div class="scroll about">
   <img src="${t.logo}" alt="${t.title}">
-  <div class="between"><span>${t.version}</span><bdi dir="ltr">1.4.1</bdi></div>
+  <div class="between"><span>${t.version}</span><bdi dir="ltr">1.4.2</bdi></div>
   <div class="between"><span>${t.developer}</span><bdi>${t.author}</bdi></div>
   <a class="repository" dir="ltr" href="https://github.com/MiKoronjoo/tap-rush" target="_blank" rel="noopener noreferrer">github.com/MiKoronjoo/tap-rush <span aria-hidden="true">↗</span></a>
   <p>${t.story}</p><p>${t.thanks}</p>
@@ -202,7 +202,7 @@ document.addEventListener('click',async e=>{
   case 'language':return modal(t.language,`<div class="scroll languageGrid">${Object.entries(languages).map(([id,l])=>
    btn('locale',languageFlag(id)+`<bdi lang="${id}">${l.name}</bdi>`+(id===cfg.lang?icon('check'):''),'lang',`data-n="${id}" aria-pressed="${id===cfg.lang}"`)
   ).join('')}</div>`)
-  case 'locale':cfg.lang=n;dialog.close();break
+  case 'locale':cfg.lang=n;manualLanguage=true;dialog.close();break
   case 'quick':return start(true)
   case 'custom':return custom()
   case 'play':return start(false)
