@@ -56,7 +56,8 @@ export const languages = {
    manmade:['Silhouettes · Manmade','Is anything here made by humans?'],
    dice:['Dice','Do blue and green have equal totals?'],
    cars:['Cars · Find it','Tap when the vehicle on the right appears!'],
-   fitting:['Fitting Ball','Will the ball fit without touching the wall?']
+   fitting:['Fitting Ball','Will the ball fit without touching the wall?'],
+   gift: ["Track the Gift","Tap if the gift is under the gold card!"]
   }
  },
  fa:{
@@ -115,7 +116,8 @@ export const languages = {
    manmade:['سایه‌ها · ساختهٔ انسان','چیزی می‌بینی که آدم‌ها ساخته باشند؟'],
    dice:['تاس‌ها','جمع تاس‌های آبی و سبز برابر است؟'],
    cars:['ماشین‌ها · پیدایش کن','وقتی ماشین سمت راست را دیدی بزن!'],
-   fitting:['عبور توپ','توپ بدون برخورد از شکاف رد می‌شود؟']
+   fitting:['عبور توپ','توپ بدون برخورد از شکاف رد می‌شود؟'],
+   gift: ["ردیابی هدیه","اگه هدیه زیر کارت طلاییه، بزن!"]
   }
  },
  ...Object.fromEntries(Object.entries(translations).map(([id,t])=>[id,{logo:'./logo.svg',...t}]))

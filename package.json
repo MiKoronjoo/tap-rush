@@ -1,6 +1,7 @@
 {
   "name": "tap-rush",
-  "version": "1.4.3",
+  "version": "1.5.0",
+  "license": "MIT",
   "description": "A multilingual reaction game for one to four players",
   "private": true,
   "type": "module",

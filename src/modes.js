@@ -10,6 +10,7 @@ import { pairs, cars, fitting } from './traffic.js'
 import { mazeView, makeMaze } from './maze.js'
 import { capitalPrompt, places } from './world.js'
 import { flags } from './flag-game.js'
+import { gift } from './holiday.js'
 import { countdown } from './clock.js'
 import { findCircle, sadSmiley, countShapes, collision } from './motion.js'
 
@@ -76,5 +77,5 @@ export const modes={
  animals:ctx=>silhouettes('animals',ctx),
  flying:ctx=>silhouettes('flying',ctx),
  manmade:ctx=>silhouettes('manmade',ctx),
- dice,cars,fitting
+ dice,cars,fitting,gift
 }

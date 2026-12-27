@@ -6,6 +6,7 @@ import {icon, avatar, hues} from './art.js'
 export const feedbackMs={normal:1700,fast:1150}
 // Restart timed attempts, resume live boards and advance independent prompts.
 const restartOnMiss=new Set(['countdown','collision','positive','fitting'])
+const continueOnHit=new Set(['tracks','gift'])
 const keepOnMiss=new Set([
  'flash','items','five','circle','sad','pairs',
  'four','line','animals','flying','manmade','dice','cars'
@@ -150,7 +151,7 @@ export function startMatch(options,ui){
  function hit(i){
   if(paused||match.phase!=='live')return
   const now=performance.now()
-  // A delayed timeout must not turn an expired countdown into a scored tap.
+  // A delayed timeout must not turn an expired prompt into a scored tap.
   if(frame.acceptUntil!==undefined&&now-started>frame.acceptUntil){
    present()
    return
@@ -189,10 +190,10 @@ export function startMatch(options,ui){
   }
   if(match.phase==='done')return finish()
   if(match.phase==='ready')return intro()
-  if(missed?restartOnMiss.has(match.mode):match.mode!=='tracks')return begin()
+  if(missed?restartOnMiss.has(match.mode):!continueOnHit.has(match.mode))return begin()
   preparePads()
   resetBoard()
-  if(!keepOnMiss.has(match.mode)||played>=frame.duration)return present(played)
+  if(!(frame.resumeOnMiss||keepOnMiss.has(match.mode))||played>=frame.duration)return present(played)
   bar.hidden=!frame.bar
   started=performance.now()-played
   match.present(false,started)

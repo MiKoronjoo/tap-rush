@@ -147,7 +147,7 @@ test('countdown prompts focus on zero in all languages',()=>{
 test('all modes support all 11 languages and all four levels',()=>{
  assert.ok(hasLine([1,0,0,0,1,2,2,0,1]))
  assert.ok(!hasLine([1,0,0,0,2,2,2,0,1]))
- assert.equal(Object.keys(modes).length,29)
+ assert.equal(Object.keys(modes).length,30)
  for(const [lang,t] of Object.entries(languages)){
   for(const [id,create] of Object.entries(modes)){
    assert.equal(t.games[id].length,2)
@@ -158,7 +158,7 @@ test('all modes support all 11 languages and all four levels',()=>{
      assert.ok(!html.includes('undefined'))
      assert.ok(duration>0)
      assert.ok(tick||typeof valid==='boolean')
-     assert.equal(!!bar,id==='flash'?valid:!['circle','collision','countdown','sad','four','pairs','positive','cars','fitting'].includes(id))
+     assert.equal(!!bar,id==='gift'?!tick:id==='flash'?valid:!['circle','collision','countdown','sad','four','pairs','positive','cars','fitting'].includes(id))
     }
    }
   }

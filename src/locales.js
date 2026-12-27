@@ -97,7 +97,8 @@ export const translations = {
       manmade: ["ظلال · صناعة بشرية","هل ترى شيئًا من صنع الإنسان؟"],
       dice: ["النرد","هل يتساوى مجموع الأزرق والأخضر؟"],
       cars: ["ابحث عن السيارة","اضغط عند رؤية السيارة التي على اليمين!"],
-      fitting: ["مرور الكرة","هل تمر الكرة دون لمس الجدار؟"]
+      fitting: ["مرور الكرة","هل تمر الكرة دون لمس الجدار؟"],
+      gift: ["تتبّع الهدية","اضغط إذا كانت الهدية تحت البطاقة الذهبية!"]
     },
     places: {
       ir: ["إيران","طهران"],
@@ -256,7 +257,8 @@ export const translations = {
       manmade: ["Силуэты · Предметы","Что-нибудь сделано человеком?"],
       dice: ["Кости","Суммы синих и зелёных костей равны?"],
       cars: ["Найди машину","Видите такую же машину, как справа?"],
-      fitting: ["Пройдёт ли мяч?","Мяч пройдёт, не задев стену?"]
+      fitting: ["Пройдёт ли мяч?","Мяч пройдёт, не задев стену?"],
+      gift: ["Следи за подарком","Жми, если подарок под золотой картой!"]
     },
     places: {
       ir: ["Иран","Тегеран"],
@@ -415,7 +417,8 @@ export const translations = {
       manmade: ["Siluetas · Objetos","¿Ves algo fabricado por personas?"],
       dice: ["Dados","¿Suman lo mismo los dados azules y los verdes?"],
       cars: ["Busca el coche","¿Ves el coche de la derecha?"],
-      fitting: ["¿Cabe la pelota?","¿Pasará la pelota sin tocar la pared?"]
+      fitting: ["¿Cabe la pelota?","¿Pasará la pelota sin tocar la pared?"],
+      gift: ["Sigue el regalo","¡Pulsa si el regalo está bajo la carta dorada!"]
     },
     places: {
       ir: ["Irán","Teherán"],
@@ -574,7 +577,8 @@ export const translations = {
       manmade: ["Silhuetas · Objetos","Vês algo feito por pessoas?"],
       dice: ["Dados","Os dados azuis e os verdes têm a mesma soma?"],
       cars: ["Encontra o carro","Vês o carro da direita?"],
-      fitting: ["Passa a bola?","A bola passa sem tocar na parede?"]
+      fitting: ["Passa a bola?","A bola passa sem tocar na parede?"],
+      gift: ["Segue o presente","Carrega se o presente estiver sob a carta dourada!"]
     },
     places: {
       ir: ["Irã","Teerão"],
@@ -733,7 +737,8 @@ export const translations = {
       manmade: ["Umrisse · Gegenstände","Ist etwas davon von Menschen gemacht?"],
       dice: ["Würfel","Sind die blauen und grünen Augensummen gleich?"],
       cars: ["Finde das Auto","Siehst du das Auto von rechts im Verkehr?"],
-      fitting: ["Passt der Ball?","Passt der Ball durch, ohne die Wand zu berühren?"]
+      fitting: ["Passt der Ball?","Passt der Ball durch, ohne die Wand zu berühren?"],
+      gift: ["Verfolge das Geschenk","Geschenk unter der goldenen Karte? Drück!"]
     },
     places: {
       ir: ["Iran","Teheran"],
@@ -892,7 +897,8 @@ export const translations = {
       manmade: ["Gölgeler · Yapay","İnsan yapımı bir şey var mı?"],
       dice: ["Zarlar","Mavi ve yeşil zarların toplamları eşit mi?"],
       cars: ["Arabayı bul","Sağdaki arabayı trafikte görünce bas!"],
-      fitting: ["Top sığar mı?","Top duvara değmeden geçer mi?"]
+      fitting: ["Top sığar mı?","Top duvara değmeden geçer mi?"],
+      gift: ["Hediyeyi takip et","Hediye altın kartın altındaysa bas!"]
     },
     places: {
       ir: ["İran","Tahran"],
@@ -1051,7 +1057,8 @@ export const translations = {
       manmade: ["剪影 · 人造物","有人造物品吗？"],
       dice: ["骰子","蓝色和绿色骰子的点数之和相等吗？"],
       cars: ["寻找车辆","看到右边那辆车经过时按下！"],
-      fitting: ["小球过关","球能不碰墙就穿过去吗？"]
+      fitting: ["小球过关","球能不碰墙就穿过去吗？"],
+      gift: ["追踪礼物","礼物藏在金色卡片下时就按！"]
     },
     places: {
       ir: ["伊朗","德黑兰"],
@@ -1210,7 +1217,8 @@ export const translations = {
       manmade: ["छाया · मानव निर्मित","क्या कोई चीज़ इंसान ने बनाई है?"],
       dice: ["पासे","क्या नीले और हरे पासों के योग बराबर हैं?"],
       cars: ["गाड़ी ढूँढें","दाईं ओर वाली गाड़ी दिखते ही दबाएँ!"],
-      fitting: ["गेंद का रास्ता","क्या गेंद दीवार से बिना टकराए निकल जाएगी?"]
+      fitting: ["गेंद का रास्ता","क्या गेंद दीवार से बिना टकराए निकल जाएगी?"],
+      gift: ["उपहार पर नज़र","उपहार सुनहरे कार्ड के नीचे हो तो दबाएँ!"]
     },
     places: {
       ir: ["ईरान","तेहरान"],
@@ -1369,7 +1377,8 @@ export const translations = {
       manmade: ["Silhouettes · Objets","Voyez-vous un objet fabriqué par l’homme ?"],
       dice: ["Dés","Les dés bleus et verts donnent-ils la même somme ?"],
       cars: ["Trouvez la voiture","Voyez-vous passer la voiture de droite ?"],
-      fitting: ["La balle passe-t-elle ?","La balle passera-t-elle sans toucher le mur ?"]
+      fitting: ["La balle passe-t-elle ?","La balle passera-t-elle sans toucher le mur ?"],
+      gift: ["Suis le cadeau","Appuie si le cadeau est sous la carte dorée !"]
     },
     places: {
       ir: ["Iran","Téhéran"],

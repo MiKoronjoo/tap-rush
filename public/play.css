@@ -38,6 +38,21 @@ body.playing #app{padding:0}
 .arena .board.white[data-mode]{background:#fff;color:#2e2e2e}
 .board.white .pauseBtn,.board.white .progress{background:transparent;color:#aaa}
 .timeBar{position:absolute;top:3%;height:94%;width:6px;left:1px;border-radius:6px;background:#abacb7;box-shadow:0 0 0 1px #111;transform-origin:center}
+
+/* Snow cards share the same 3:2 playing area in portrait and landscape. */
+.snowGrid{position:relative;width:min(97cqw,136cqh);aspect-ratio:3/2}
+.snowCard{display:grid;grid-template:100% / 100%;place-items:center;aspect-ratio:1;border-radius:15%;background:#3a424c;box-shadow:inset 0 0 0 1px #ffffff26,inset 0 -4px 0 #0002}
+.snowCard{position:absolute;width:30%}
+.snowCard img{width:77%;height:77%;object-fit:contain;grid-area:1/1;pointer-events:none}
+.snowCard img:last-child{display:none;width:68%;height:68%}
+.snowCard.covered{background:#275477;box-shadow:inset 0 0 0 2px #8cd8ff77,inset 0 -4px 0 #0002}
+.board:not(.review) .snowCard.covered img:first-child{display:none}
+.board:not(.review) .snowCard.covered img:last-child{display:block}
+.snowGrid .snowCard.marked{background:#855513;box-shadow:inset 0 0 0 min(1.6cqw,2.4cqh) #ffcf46,0 0 14px #ffcb484d}
+.review .snowCard:not(.prize,.marked){opacity:.42}
+.review .snowCard.marked:not(.prize){background:#702e38;box-shadow:inset 0 0 0 3px #ff7979}
+.review .snowCard.prize{background:#145639;box-shadow:inset 0 0 0 3px #4df799}
+[data-theme=light] .board:not(.review) .snowCard:not(.covered){background:#dae6ef}
 .white .timeBar{background:#4b4b50}
 .mirrored{justify-content:space-around;text-align:center;font-weight:800}
 .mirrored>div{max-width:100%;font-size:min(15cqw,25cqh);line-height:1.28;white-space:nowrap}

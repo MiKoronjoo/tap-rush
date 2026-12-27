@@ -5,6 +5,7 @@ import {buildSync} from 'esbuild'
 import {flagGroups} from '../src/flag-game.js'
 
 fs.mkdirSync('dist',{recursive:true})
+fs.copyFileSync('LICENSE','dist/license.txt')
 for(const dir of ['public','src']){
  for(const file of fs.readdirSync(dir)) fs.copyFileSync(dir+'/'+file,'dist/'+file)
 }
@@ -13,7 +14,7 @@ const artwork={}
 function embed(id){
  artwork[id]='data:image/png;base64,'+fs.readFileSync('drawable/'+id+'.png').toString('base64')
 }
-for(const folder of ['three-items','five-different','mouse-cheese','sad-smiley','pairs','silhouettes','dice','cars']){
+for(const folder of ['three-items','five-different','mouse-cheese','sad-smiley','pairs','silhouettes','dice','cars','holiday']){
  for(const name of fs.readdirSync('drawable/'+folder)){
   if(name.endsWith('.png'))embed(folder+'/'+name.slice(0,-4))
  }
@@ -47,7 +48,7 @@ const js=buildSync({entryPoints:['dist/app.js'],bundle:true,minify:true,write:fa
 const css=(read('style.css')+read('play.css'))
  .replace('outfit.woff2',data('outfit.woff2','font/woff2'))
  .replace('vazirmatn.woff2',data('vazirmatn.woff2','font/woff2'))
-const licenses=read('outfit-license.txt')+'\n'+read('vazirmatn-license.txt')
+const licenses=read('license.txt')+'\n'+read('outfit-license.txt')+'\n'+read('vazirmatn-license.txt')
 const html=read('index.html').replace(/<link [^>]+>|<script [^>]+><\/script>/g,'')
  .replace('</head>',()=>'<style>'+css+'</style></head>')
  .replace('</body>',()=>'<script>'+js+'</script><!--'+licenses+'--></body>')

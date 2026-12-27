@@ -28,6 +28,5 @@ key.properties
 Thumbs.db
 Desktop.ini
 
-# Unused source artwork and legacy ad resources
-/drawable/legacy/
+# Unused source artwork
 /drawable/positive/

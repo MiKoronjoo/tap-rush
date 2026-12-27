@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>One screen. Four players. Who taps first?</strong><br>
-  v1.4.3 &nbsp;·&nbsp; 29 mini-games &nbsp;·&nbsp; 4 difficulty levels &nbsp;·&nbsp; 11 languages
+  v1.5.0 &nbsp;·&nbsp; 30 mini-games &nbsp;·&nbsp; 4 difficulty levels &nbsp;·&nbsp; 11 languages
 </p>
 
 <p align="center">
@@ -71,6 +71,16 @@ The bar on the left shrinks from both ends. When it runs out, the prompt changes
 | Tic-Tac-Toe, Silhouettes (Animals, Flying, Manmade) | 1 | 0.8 | 0.5 | 0.3 |
 | Dice | 4 | 2 | 1.5 | 1 |
 | Mouse Cheese | 5.6 | 4.6 | 3.65 | 2.8 |
+| Track the Gift (answer window) | 1.5 | 1.5 | 1.5 | 1.5 |
+
+**Track the Gift** uses the same six cards throughout the round. The gift stays visible for 200 ms longer than the other cards. Watch the swaps, then tap only if the gold card hides the gift. An early tap costs a point and the shuffle resumes where it stopped. Each new shuffle starts from the previous layout, even if nobody taps.
+
+| Difficulty | Swaps | Time per swap |
+| --- | ---: | ---: |
+| Easy | 4 | 500 ms |
+| Medium | 6 | 400 ms |
+| Hard | 8 | 350 ms |
+| Insane | 10 | 250 ms |
 
 When a new timed prompt can be either true or false, the chance of a match is 40% on Easy and Medium, 30% on Hard and 25% on Insane. After eight consecutive misses, each new prompt gains 15 percentage points until a match resets the odds. On a board that fills one cell at a time, the available moves can force an outcome.
 
@@ -137,6 +147,10 @@ Game images live in per-game folders under `drawable/`. To add a flag, place its
 - Register a generator in `src/modes.js`. It receives `{difficulty, count, lang, t, num}`. Difficulty runs from 0 to 3. Yield frames with `{html, duration, valid, bar, mirror}`, with duration in milliseconds. Use `tick(elapsed, stage, ctx)` for moving scenes and `reveal` for feedback.
 - Add the game name and rule under the same ID in `src/i18n.js` and `src/locales.js`. For a new language, include the writing direction, country and capital names, and an SVG flag in `src/flags.js`.
 - See `src/engine.js` for scoring and seating, `src/play.js` for input and match flow, and `src/timing.js` for prompt durations.
+
+## License
+
+The original Tap Rush code and documentation are available under the [MIT License](LICENSE). Artwork in `drawable/`, third-party assets, fonts, data and dependencies are excluded. Check the original terms before reusing those materials.
 
 ## Credits
 
